@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="authGate">html{visibility:hidden}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUTURE - Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8ECF2; --light:#fff; --dark:#C3CAD6;
+  --blue:#1F6FD6; --blue-2:#38B6FF; --ink:#1B1F2A; --muted:#7C8497;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --raised:8px 8px 18px var(--dark),-8px -8px 18px var(--light);
+  --raised-sm:4px 4px 10px var(--dark),-4px -4px 10px var(--light);
+  --inset:inset 4px 4px 9px var(--dark),inset -4px -4px 9px var(--light);
+  --side:250px; --top:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:20;background:var(--bg);box-shadow:0 6px 16px var(--dark);display:flex;align-items:center;gap:14px;padding:0 20px}
+.round{width:40px;height:40px;border-radius:50%;background:var(--bg);box-shadow:var(--raised-sm);display:grid;place-items:center;color:var(--soft,#4A5370);transition:box-shadow .15s}
+.round:active{box-shadow:var(--inset)}
+.round:focus-visible,.nav a:focus-visible,.card:focus-visible,.go:focus-visible,.act:focus-visible,.user:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--bg);box-shadow:var(--raised-sm);display:grid;place-items:center;color:var(--blue)}
+.sp{flex:1}
+.user{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:20px;box-shadow:var(--raised-sm);font-size:.82rem;font-weight:500}
+
+/* side nav */
+.side{position:fixed;top:var(--top);bottom:0;left:0;width:var(--side);padding:20px 16px;overflow:auto;transition:transform .25s}
+.nav{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;color:var(--soft,#3A4262);text-decoration:none;font-size:.85rem;font-weight:500;transition:box-shadow .15s}
+.nav a:hover{box-shadow:var(--raised-sm)}
+.nav a.active{box-shadow:var(--inset);color:var(--blue);font-weight:600}
+.nav .chev{margin-left:auto;width:16px;height:16px;transition:transform .2s}
+.nav li.open .chev{transform:rotate(90deg)}
+.sub{display:none;margin:8px 0 2px 14px;padding:10px 14px;border-radius:12px;box-shadow:var(--inset);font-size:.75rem;color:var(--muted)}
+.nav li.open .sub{display:block}
+.subnav{display:none;list-style:none;margin:8px 0 2px 12px;padding:8px;border-radius:14px;box-shadow:var(--inset);gap:4px}
+.nav li.open>.subnav{display:grid}
+.subnav a{padding:9px 12px;font-size:.78rem;border-radius:10px}
+.plinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+/* main */
+.main{margin-left:var(--side);padding:calc(var(--top) + 28px) 28px 0;min-height:100%;display:flex;flex-direction:column;transition:margin .25s}
+body.collapsed .main{margin-left:0}
+body.collapsed .side{transform:translateX(-100%)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px 14px 22px;border-radius:22px;background:var(--bg);box-shadow:var(--raised);text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:10px 10px 22px var(--dark),-10px -10px 22px var(--light)}
+.card:active{box-shadow:var(--inset);transform:translateY(1px)}
+.tile{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;color:#fff;box-shadow:4px 4px 10px rgba(0,0,0,.18),-3px -3px 8px rgba(255,255,255,.7)}
+.tile svg{width:28px;height:28px}
+.card span{font-weight:600;font-size:.88rem;text-align:center}
+
+/* search region */
+.panel{margin-top:30px;border-radius:20px;box-shadow:var(--raised);overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;padding:16px;flex-wrap:wrap}
+.sbox{display:flex;align-items:center;flex:1 1 260px;max-width:420px;height:44px;border-radius:14px;box-shadow:var(--inset);padding-left:14px;color:var(--muted)}
+.sbox input{flex:1;min-width:0;height:100%;border:0;background:none;font:inherit;font-size:.85rem;color:var(--ink);padding:0 10px;outline:none}
+.go{height:34px;margin-right:5px;padding:0 16px;border-radius:10px;box-shadow:var(--raised-sm);font-weight:600;font-size:.78rem;color:var(--blue)}
+.go:active{box-shadow:var(--inset)}
+.act{display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:14px;box-shadow:var(--raised-sm);font-size:.8rem;font-weight:500}
+.act svg{width:14px;height:14px}
+.empty{display:grid;place-items:center;gap:8px;padding:48px 16px;color:#8A91A3;text-align:center}
+.empty svg{width:44px;height:44px;stroke-width:1.5}
+
+/* views (pages inside the app) */
+.view{display:none}
+body.has-view .home{display:none}
+.vhead{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.vhead h1{margin:0;font-size:1.7rem;flex:1}
+.btn{height:40px;padding:0 20px;border-radius:12px;box-shadow:var(--raised-sm);font-weight:600;font-size:.8rem;transition:box-shadow .15s}
+.btn:active{box-shadow:var(--inset)}
+.btn:focus-visible,.tb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr)) auto;gap:18px;align-items:end;padding:20px 20px 8px}
+.fld label{display:block;font-size:.72rem;color:var(--muted);margin:0 0 6px 6px}
+.fld input,.fld select{width:100%;height:46px;padding:0 14px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--inset);font:inherit;font-size:.85rem;color:var(--ink);outline:none}
+.fld input:focus,.fld select:focus{box-shadow:var(--inset),0 0 0 2px rgba(31,111,214,.45)}
+.rows{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted)}
+.rows select{height:44px;padding:0 12px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--inset);font:inherit;font-size:.82rem;color:var(--ink);outline:none}
+.tscroll{overflow:auto;max-height:68vh}
+table{border-collapse:collapse;width:100%;min-width:1600px;font-size:.78rem}
+th{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--blue);font-weight:600;padding:12px 10px;text-align:center;line-height:1.25;box-shadow:0 2px 0 var(--dark)}
+th.sortable{cursor:pointer}
+th svg{width:12px;height:12px;vertical-align:-1px;margin-left:2px}
+td{padding:12px 10px;text-align:center;border-bottom:1px solid rgba(195,202,214,.6)}
+tbody tr:hover td{background:rgba(255,255,255,.4)}
+.tb{padding:7px 14px;border-radius:10px;box-shadow:var(--raised-sm);color:var(--blue);font-size:.74rem;font-weight:600;white-space:nowrap}
+.tb:active{box-shadow:var(--inset)}
+td.empty-row{padding:40px;color:var(--muted)}
+.round.sm{width:36px;height:36px}
+.round.sm svg{width:17px;height:17px}
+.round.active{box-shadow:var(--inset);color:var(--blue)}
+.seg{display:flex;gap:10px}
+.chips{display:flex;align-items:center;gap:14px;padding:0 16px 16px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:10px;flex:0 1 300px;height:46px;padding:0 8px 0 14px;border-radius:14px;box-shadow:var(--inset)}
+.chip input{width:18px;height:18px;accent-color:var(--blue);flex:none}
+.ct{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+.ct svg{width:16px;height:16px}
+.ctext{flex:1;min-width:0;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx{width:28px;height:28px;border-radius:50%;color:var(--muted);display:grid;place-items:center;flex:none}
+.cx:hover{color:#C23A32}
+.cx svg{width:14px;height:14px}
+.pager{padding:12px 22px;text-align:right;font-size:.75rem;color:var(--muted)}
+
+/* edit dialog */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(40,48,70,.35);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;overflow:auto}
+.overlay[hidden]{display:none}
+.dialog{width:100%;max-width:980px;max-height:92vh;display:flex;flex-direction:column;border-radius:24px;background:var(--bg);box-shadow:var(--raised)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+.dhead h2{margin:0;font-size:1.1rem}
+.dbody{padding:6px 24px 14px;overflow:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+#adDetails{min-height:190px}
+.dfoot{display:flex;justify-content:space-between;padding:18px 24px}
+.fld textarea{width:100%;min-height:120px;padding:12px 14px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--inset);font:inherit;font-size:.85rem;color:var(--ink);outline:none;resize:vertical}
+.fld textarea:focus{box-shadow:var(--inset),0 0 0 2px rgba(31,111,214,.45)}
+.chk{display:flex;align-items:center;gap:10px;height:46px;margin-top:20px;font-size:.85rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+@media (max-width:700px){.c4,.c6,.c8{grid-column:span 12}}
+
+/* workflow */
+tbody tr.returned td{background:rgba(255,170,60,.24)}
+.btn.danger{color:#C23A32}
+
+/* Hard Copy Send */
+#hcTable input[type=checkbox]{width:26px;height:26px;accent-color:var(--blue);cursor:pointer}
+#hcTable th:last-child,#hcTable td:last-child{width:84px;min-width:84px}
+#hcTable input[type=checkbox]:disabled{cursor:default}
+#hcTable tbody tr.printed td{background:rgba(31,111,214,.14)}
+#hcTable tbody tr.sent td{background:var(--sentbg,#F5CFCF) !important;color:var(--sentfg,#9B1C1C)}
+#hcTable tbody tr.sent td .tb{color:var(--sentfg,#9B1C1C)}
+
+/* expert_follow grouping */
+tr.gtitle td{background:rgba(255,255,255,.4);font-weight:700;text-align:start;padding:12px 16px;font-size:.82rem}
+tr.hdr th{position:static}
+.pill{padding:8px 14px;border-radius:12px;box-shadow:var(--raised-sm);font-size:.78rem}
+
+/* Customize (theme) */
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px;padding:16px 20px 20px}
+.sw{display:grid;justify-items:center;gap:8px;padding:12px 8px;border-radius:14px;box-shadow:var(--raised-sm);font-size:.78rem;font-weight:600;color:var(--ink);transition:box-shadow .15s}
+.sw:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sw.active{box-shadow:var(--inset);color:var(--blue)}
+.sw i{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px rgba(120,130,150,.35)}
+.fld input[type=color]{padding:6px;cursor:pointer}
+
+/* postpone dialog + toast */
+.dialog.sm{max-width:640px}
+.ntable input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;padding:12px 22px;border-radius:14px;background:var(--bg);box-shadow:var(--raised);font-size:.85rem;font-weight:600;color:var(--blue)}
+.toast[hidden]{display:none}
+
+/* survey_note dialog */
+.nbar{display:grid;gap:12px;padding:6px 24px 16px}
+.nbar .sbox{max-width:none;flex:none;width:100%}
+.nbar .act{justify-content:center;width:100%}
+.nbar .btn.pri{width:100%;height:46px}
+.ncomp{margin:0 24px 18px;padding:16px;border-radius:16px;box-shadow:var(--inset);display:grid;gap:12px}
+.ncomp[hidden]{display:none}
+.ncomp .nrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nwrap{margin:0 24px 14px;border-radius:16px;box-shadow:var(--raised-sm);overflow:auto;max-height:46vh}
+.ntable{min-width:0 !important;width:100%}
+.ntable td.nc{text-align:start;min-width:220px;line-height:1.7}
+
+.panel .dbody{padding-top:24px;overflow:visible}
+.formmsg{color:#C23A32;font-size:.82rem;padding:2px 6px}
+.formmsg[hidden]{display:none}
+
+/* survey_detail dialog */
+.dialog.narrow{max-width:820px}
+.dscroll{overflow:auto;padding:6px 0 10px}
+.dsec{margin:0 24px 22px;border-radius:18px;box-shadow:var(--raised-sm)}
+.dsec h3{margin:0;padding:14px 20px;font-size:.95rem;border-bottom:2px solid rgba(195,202,214,.7)}
+.dgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;padding:16px 20px 20px}
+.dv{padding:10px 14px;border-radius:12px;box-shadow:var(--inset);min-height:58px}
+.dv small{display:block;font-size:.68rem;color:var(--muted);margin-bottom:3px}
+.dv span{font-weight:600;font-size:.86rem;word-break:break-word}
+@media (max-width:700px){.dv{grid-column:span 12 !important}.dsec{margin:0 14px 18px}}
+
+/* placeholder page */
+.page{display:none;padding:40px;border-radius:22px;box-shadow:var(--raised);text-align:center}
+.page h1{margin:0 0 8px;font-size:1.4rem}
+.page p{margin:0;color:var(--muted)}
+body.sub-page .home{display:none}
+body.sub-page .page{display:block}
+
+footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-size:.75rem;color:var(--muted)}
+footer a{color:var(--blue);text-decoration:none;margin-left:8px}
+.up{width:40px;height:40px}
+
+@media (max-width:860px){
+  .side{transform:translateX(-100%);background:var(--bg);box-shadow:8px 0 20px var(--dark);z-index:15}
+  body.open-side .side{transform:none}
+  .main{margin-left:0;padding:calc(var(--top) + 20px) 16px 0}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .user span.n{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* filter chips bar removed */
+.chips:not(#efAnalysis){display:none!important}
+/* returned from pending */
+tbody tr.returned td{background:rgba(255,170,60,.28)}
+tbody tr.returned:hover td{background:rgba(255,170,60,.42)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></symbol>
+  <symbol id="gsearch" viewBox="0 0 24 24"><path d="M4 4h13v6M4 4v15h7"/><path d="M7.5 8.5h6M7.5 12h3.5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m18.8 18.8 2.2 2.2"/></symbol>
+  <symbol id="addsurvey" viewBox="0 0 24 24"><path d="M4 4h13v8M4 4v16h9"/><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h3"/><path d="M18 15v6M15 18h6"/></symbol>
+  <symbol id="headset" viewBox="0 0 24 24"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.8"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.8"/><path d="M18.5 19.5c0 1.4-1.6 2-4 2"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="12" height="16" rx="2"/><path d="M9 4.5v-1h4v1M8.5 9h5M8.5 12.5h3"/><path d="m14.5 18 5-5 1.5 1.5-5 5-2 .5z"/></symbol>
+  <symbol id="docsearch" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 8.5h18M6.5 12h4"/><circle cx="15.5" cy="15.5" r="2.8"/><path d="m17.6 17.6 2.4 2.4"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 3.5 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.9l6-.9z"/></symbol>
+  <symbol id="tv" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M6 19v-7M12 19V6M18 19v-10"/></symbol>
+</svg>
+
+<header class="top">
+  <button class="round" id="menuBtn" aria-label="Toggle menu"><svg class="i"><use href="#menu"/></svg></button>
+  <div class="brand">
+    <span class="logo"><svg class="i" style="width:18px;height:18px"><use href="#home"/></svg></span>
+    FUTURE
+  </div>
+  <div class="sp"></div>
+  <button class="user" id="userBtn" type="button" aria-label="Account menu" title="Click to sign out">
+    <svg class="i" style="width:16px;height:16px"><use href="#user"/></svg>
+    <span class="n" id="userName"></span>
+    <svg class="i" style="width:14px;height:14px"><use href="#down"/></svg>
+  </button>
+</header>
+
+<aside class="side" aria-label="Navigation">
+  <ul class="nav" id="nav"></ul>
+</aside>
+
+<main class="main">
+  <section class="home">
+    <div class="grid" id="cards"></div>
+
+    <div class="panel">
+      <div class="bar">
+        <div class="sbox">
+          <svg class="i"><use href="#search"/></svg>
+          <input type="text" placeholder="Search" aria-label="Search">
+          <button class="go" type="button">Go</button>
+        </div>
+      </div>
+      <div class="empty">
+        <svg class="i"><use href="#search"/></svg>
+        <small>Search to see results</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-search">
+    <div class="vhead">
+      <h1>General Search</h1>
+      
+      
+    </div>
+
+    <div class="panel">
+      <div class="filters">
+        <div class="fld"><label for="fFrom">From</label><input type="datetime-local" id="fFrom" value="2022-08-18T00:00"></div>
+        <div class="fld"><label for="fTo">TO</label><input type="datetime-local" id="fTo"></div>
+        <div class="fld"><label for="fStart">Starting From</label>
+          <select id="fStart"><option>assignment</option><option>actual survey</option><option>complete report</option></select>
+        </div>
+        <button class="btn pri" type="button" id="btnSearch" style="height:46px">Search</button>
+      </div>
+
+      <div class="bar">
+        <div class="sbox">
+          <svg class="i"><use href="#search"/></svg>
+          <input type="text" id="q" placeholder="Search" aria-label="Search table">
+          <button class="go" type="button" id="qGo">Go</button>
+        </div>
+        <select hidden id="rowsSel"><option>10</option><option>15</option><option>20</option><option>50</option><option>100</option><option selected>1000</option></select>
+      </div>
+
+      <div class="tscroll">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-pending">
+    <div class="vhead">
+      <h1>Pending</h1>
+      <button class="btn" type="button" id="pdBack">Back</button>
+    </div>
+    <div class="panel">
+      <div class="tscroll">
+        <table style="min-width:1100px">
+          <thead id="pdHead"></thead>
+          <tbody id="pdBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pdPager"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-deleted">
+    <div class="vhead"><h1>Deleted Surveys</h1></div>
+    <div class="panel">
+      <div class="tscroll">
+        <table style="min-width:1100px">
+          <thead id="dlHead"></thead>
+          <tbody id="dlBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="dlPager"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-technical-hardcopy">
+    <div class="vhead"><h1>Hard Copy Send</h1></div>
+
+    <div class="panel">
+      <div class="filters">
+        <div class="fld"><label for="hcFrom">From</label><input type="datetime-local" id="hcFrom"></div>
+        <div class="fld"><label for="hcTo">TO</label><input type="datetime-local" id="hcTo"></div>
+        <button class="btn pri" type="button" id="hcSearch" style="height:46px">Search</button>
+      </div>
+
+      <div class="bar" style="justify-content:flex-end">
+        <button class="btn pri" type="button" id="hcSend">Hard Copy Send</button>
+        <button class="btn" type="button" id="hcCancel">cancel</button>
+      </div>
+
+      <div class="bar">
+        <div class="sbox">
+          <svg class="i"><use href="#search"/></svg>
+          <input type="text" id="hcQ" placeholder="Search" aria-label="Search table">
+          <button class="go" type="button" id="hcGo">Go</button>
+        </div>
+        <select hidden id="hcRows"><option>10</option><option>15</option><option>20</option><option>50</option><option>100</option><option selected>All</option></select>
+      </div>
+
+      <div class="chips">
+        <button class="round sm" type="button" aria-label="Filter menu"><svg class="i"><use href="#down"/></svg></button>
+        <div class="chip" id="hcChipPrinted">
+          <input type="checkbox" id="hcPrintedOn" aria-label="Highlight printed">
+          <span class="ct" style="background:#FFC93C"><svg class="i"><use href="#star"/></svg></span>
+          <span class="ctext">Printed</span>
+          <button class="cx" type="button" id="hcPrintedX" aria-label="Remove highlight"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tscroll">
+        <table id="hcTable" style="min-width:1250px">
+          <thead id="hcHead"></thead>
+          <tbody id="hcBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-technical-startreport">
+    <div class="vhead"><h1>Start Report</h1></div>
+
+    <div class="panel">
+      <div class="bar">
+        <div class="sbox">
+          <svg class="i"><use href="#search"/></svg>
+          <input type="text" id="spQ" placeholder="Search" aria-label="Search table">
+          <button class="go" type="button" id="spGo">Go</button>
+        </div>
+        <select hidden id="spRows"><option>10</option><option>15</option><option>20</option><option>50</option><option>100</option><option selected>1000</option></select>
+        <span class="sp"></span>
+        <button class="btn pri" type="button" data-go="pending">Pending</button>
+      </div>
+
+      <div class="chips">
+        <button class="round sm" type="button" aria-label="Filter menu"><svg class="i"><use href="#down"/></svg></button>
+        <div class="chip" id="spChipSurvey">
+          <input type="checkbox" id="spSurveyOn" aria-label="Enable filter">
+          <span class="ct" style="background:#3DB67B"><svg class="i"><use href="#funnel"/></svg></span>
+          <span class="ctext" dir="auto">Survey Type = 'حريق و سطو'</span>
+          <button class="cx" type="button" id="spSurveyX" aria-label="Remove filter"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+        <div class="chip" id="spChipState">
+          <input type="checkbox" checked aria-label="Enable highlight">
+          <span class="ct" style="background:#FFC93C"><svg class="i"><use href="#star"/></svg></span>
+          <span class="ctext" style="background:rgba(123,97,201,.35);border-radius:8px;padding:2px 10px">Survey State = '5.5'</span>
+          <button class="cx" type="button" id="spStateX" aria-label="Remove highlight"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+        <div class="chip" id="spChipStar">
+          <input type="checkbox" checked aria-label="Enable highlight">
+          <span class="ct" style="background:#FFC93C"><svg class="i"><use href="#star"/></svg></span>
+          <span class="ctext"></span>
+          <button class="cx" type="button" id="spStarX" aria-label="Remove highlight"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tscroll">
+        <table id="spTable" style="min-width:1500px">
+          <thead id="spHead"></thead>
+          <tbody id="spBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="spPager"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-followup-expert">
+    <div class="vhead">
+      <h1>expert_follow</h1>
+      <label class="chk" style="margin:0"><input type="checkbox" id="efAnalysisOn"> Show Analysis</label>
+    </div>
+
+    <div class="panel">
+      <div class="bar">
+        <div class="sbox">
+          <svg class="i"><use href="#search"/></svg>
+          <input type="text" id="efQ" placeholder="Search" aria-label="Search table">
+          <button class="go" type="button" id="efGo">Go</button>
+        </div>
+        <select hidden id="efRows"><option>10</option><option>15</option><option>20</option><option>50</option><option>100</option><option selected>1000</option></select>
+        <span class="sp"></span>
+        <button class="btn pri" type="button" data-go="pending">Pending</button>
+      </div>
+
+      <div class="chips">
+        <button class="round sm" type="button" aria-label="Filter menu"><svg class="i"><use href="#down"/></svg></button>
+        <div class="chip" id="efChipSurvey">
+          <input type="checkbox" id="efSurveyOn" aria-label="Enable filter">
+          <span class="ct" style="background:#3DB67B"><svg class="i"><use href="#funnel"/></svg></span>
+          <span class="ctext" dir="auto">Survey Type = 'حريق و سطو'</span>
+          <button class="cx" type="button" id="efSurveyX" aria-label="Remove filter"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+        <div class="chip" id="efChipGroup">
+          <input type="checkbox" id="efGroupOn" aria-label="Group by expert">
+          <span class="ct" style="background:#4C8DDB"><svg class="i"><use href="#tv"/></svg></span>
+          <span class="ctext">Expert Name</span>
+          <button class="cx" type="button" id="efGroupX" aria-label="Remove grouping"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+        <div class="chip" id="efChipStar">
+          <input type="checkbox" checked aria-label="Enable highlight">
+          <span class="ct" style="background:#FFC93C"><svg class="i"><use href="#star"/></svg></span>
+          <span class="ctext"></span>
+          <button class="cx" type="button" id="efStarX" aria-label="Remove highlight"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+      </div>
+      <div class="chips" id="efAnalysis" hidden></div>
+
+      <div class="tscroll">
+        <table id="efTable" style="min-width:1300px">
+          <thead id="efHead"></thead>
+          <tbody id="efBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-followup-assignment">
+    <div class="vhead"><h1>expert_assignment</h1></div>
+
+    <div class="panel">
+      <div class="bar">
+        <div class="sbox">
+          <svg class="i"><use href="#search"/></svg>
+          <input type="text" id="eaQ" placeholder="Search" aria-label="Search table">
+          <button class="go" type="button" id="eaGo">Go</button>
+        </div>
+        <select hidden id="eaRows"><option>10</option><option>15</option><option>20</option><option>50</option><option>100</option><option selected>1000</option></select>
+        <span class="sp"></span>
+        <button class="btn pri" type="button" data-go="pending">Pending</button>
+      </div>
+
+      <div class="chips">
+        <button class="round sm" type="button" aria-label="Filter menu"><svg class="i"><use href="#down"/></svg></button>
+        <div class="chip" id="eaChip">
+          <input type="checkbox" checked aria-label="Enable highlight">
+          <span class="ct" style="background:#FFC93C"><svg class="i"><use href="#star"/></svg></span>
+          <span class="ctext"></span>
+          <button class="cx" type="button" id="eaChipX" aria-label="Remove highlight"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tscroll">
+        <table style="min-width:1300px">
+          <thead id="eaHead"></thead>
+          <tbody id="eaBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-followup-client">
+    <div class="vhead"><h1>client/workshop follow</h1></div>
+
+    <div class="panel">
+      <div class="bar">
+        <div class="sbox">
+          <svg class="i"><use href="#search"/></svg>
+          <input type="text" id="cfQ" placeholder="Search" aria-label="Search table">
+          <button class="go" type="button" id="cfGo">Go</button>
+        </div>
+        <span class="sp"></span>
+        <button class="btn pri" type="button" data-go="pending">Pending</button>
+      </div>
+
+      <div class="chips">
+        <button class="round sm" type="button" aria-label="Filter menu"><svg class="i"><use href="#down"/></svg></button>
+        <div class="chip" id="chipSurvey">
+          <input type="checkbox" id="chipSurveyOn" aria-label="Enable filter">
+          <span class="ct" style="background:#3DB67B"><svg class="i"><use href="#funnel"/></svg></span>
+          <span class="ctext" dir="auto">Survey Type = 'حريق و سطو'</span>
+          <button class="cx" type="button" id="chipSurveyX" aria-label="Remove filter"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+        <div class="chip" id="chipStar">
+          <input type="checkbox" checked aria-label="Enable highlight">
+          <span class="ct" style="background:#FFC93C"><svg class="i"><use href="#star"/></svg></span>
+          <span class="ctext"></span>
+          <button class="cx" type="button" id="chipStarX" aria-label="Remove highlight"><svg class="i"><use href="#x"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tscroll">
+        <table style="min-width:1400px">
+          <thead id="cfHead"></thead>
+          <tbody id="cfBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="cfPager"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-add">
+    <div class="vhead"><h1>add new survey</h1></div>
+    <div class="panel">
+      <form class="dbody" id="addForm" novalidate autocomplete="off">
+        <div class="fld c12"><label for="adType">Survey Type</label><select id="adType"></select></div>
+
+        <div class="fld c6"><label for="adIns">Insurance Company</label><select id="adIns"></select></div>
+
+        <div class="fld c6"><label for="adClient">Client Name</label><input type="text" id="adClient" dir="auto"></div>
+
+        <div class="fld c4"><label for="adResp">Client Responsible Name</label><input type="text" id="adResp" dir="auto"></div>
+        <div class="fld c4"><label for="adC1">Client Contact</label><input type="text" id="adC1" inputmode="tel"></div>
+        <div class="fld c4"><label for="adC2">Client Contact 2</label><input type="text" id="adC2" inputmode="tel"></div>
+
+        <div class="fld c4"><label for="adState">Coordination status</label><select id="adState"></select></div>
+        <div class="fld c8"><label for="adDetails">State Details</label><textarea id="adDetails" dir="auto"></textarea></div>
+
+        <div class="fld c6"><label for="adCity">Survey City</label><input type="text" id="adCity" list="cityList" dir="auto" placeholder="أختر أو اكتب المنطقة"><datalist id="cityList"></datalist></div>
+
+        <div class="c12 formmsg" id="adMsg" role="alert" hidden></div>
+      </form>
+      <div class="dfoot">
+        <button class="btn" type="button" id="adCancel">Cancel</button>
+        <button class="btn pri" type="button" id="adCreate">Create</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="overlay" id="surveyModal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <header class="dhead">
+        <h2 id="dlgTitle">add new survey</h2>
+        <button class="round sm" type="button" id="dlgClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+
+      <form class="dbody" id="surveyForm" novalidate autocomplete="off">
+        <div class="fld c6"><label for="sfType">Survey Type</label><select id="sfType"></select></div>
+        <div class="fld c6"><label for="sfIns">Insurance Company</label><select id="sfIns"></select></div>
+
+        <div class="fld c4"><label for="sfClient">Client Name</label><input type="text" id="sfClient" dir="auto"></div>
+        <div class="fld c4"><label for="sfResp">Client Responsible Name</label><input type="text" id="sfResp" dir="auto"></div>
+        <div class="fld c4"><label for="sfCorp">Corporate</label><select id="sfCorp"></select></div>
+
+        <div class="fld c4"><label for="sfC1">Client Contact</label><input type="text" id="sfC1" inputmode="tel"></div>
+        <div class="fld c4"><label for="sfC2">Client Contact 2</label><input type="text" id="sfC2" inputmode="tel"></div>
+        <div class="c4"><label class="chk"><input type="checkbox" id="sfVip"> Vip</label></div>
+
+        <div class="fld c12"><label for="sfDetails">State Details</label><textarea id="sfDetails" dir="auto"></textarea></div>
+
+        <div class="fld c6"><label for="sfMarket">Market Value</label><input type="number" id="sfMarket" inputmode="decimal" min="0" step="0.01"></div>
+        <div class="fld c6"><label for="sfCity">Survey City</label><input type="text" id="sfCity" list="cityList" dir="auto" placeholder="أختر أو اكتب المنطقة"></div>
+      </form>
+
+      <footer class="dfoot">
+        <div style="display:flex;gap:10px"><button class="btn" type="button" id="dlgCancel">Cancel</button><button class="btn danger" type="button" id="dlgDelete" hidden>Delete</button></div>
+        <button class="btn pri" type="button" id="dlgApply">Apply Changes</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="detailModal" hidden>
+    <div class="dialog narrow" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
+      <header class="dhead">
+        <h2 id="dtTitle">survey_detail</h2>
+        <button class="round sm" type="button" id="dtClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll" id="dtBody"></div>
+      <footer class="dfoot">
+        <button class="btn" type="button" id="dtCancel">cancel</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="noteModal" hidden>
+    <div class="dialog narrow" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
+      <header class="dhead">
+        <h2 id="ntTitle">survey_note</h2>
+        <button class="round sm" type="button" id="ntClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <div class="nbar">
+          <button class="btn pri" type="button" id="ntAdd">Add Note</button>
+        </div>
+
+        <div class="ncomp" id="ntComp" hidden>
+          <div class="fld"><label for="ntText">Note Content</label><textarea id="ntText" dir="auto"></textarea></div>
+          <div class="nrow">
+            <label class="chk" style="margin:0"><input type="checkbox" id="ntInternal"> Is Internal</label>
+            <div style="display:flex;gap:10px">
+              <button class="btn" type="button" id="ntCancel">Cancel</button>
+              <button class="btn pri" type="button" id="ntSave">Save Note</button>
+            </div>
+          </div>
+          <div class="formmsg" id="ntMsg" hidden></div>
+        </div>
+
+        <div class="nwrap">
+          <table class="ntable">
+            <thead id="ntHead"></thead>
+            <tbody id="ntBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="postponeModal" hidden>
+    <div class="dialog narrow sm" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+      <header class="dhead">
+        <h2 id="ppTitle">postpone</h2>
+        <button class="round sm" type="button" id="ppClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <section class="dsec">
+          <h3>postpone</h3>
+          <div class="dgrid">
+            <div class="fld c8"><label for="ppReason">Postpone details</label><input type="text" id="ppReason" dir="auto"></div>
+            <div class="fld c4"><label for="ppResult">Result</label><select id="ppResult"></select></div>
+            <div class="c12"><label class="chk" style="margin:0"><input type="checkbox" id="ppWithDate"> Postpone with date</label></div>
+            <div class="fld c12" id="ppDateWrap" hidden><label for="ppDate">Postpone Date</label><input type="date" id="ppDate"></div>
+            <div class="formmsg c12" id="ppMsg" hidden></div>
+          </div>
+        </section>
+      </div>
+      <footer class="dfoot" style="justify-content:flex-end">
+        <button class="btn pri" type="button" id="ppSubmit">Submit</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="readyModal" hidden>
+    <div class="dialog narrow sm" role="dialog" aria-modal="true" aria-labelledby="rdTitle">
+      <header class="dhead" style="justify-content:flex-end">
+        <button class="round sm" type="button" id="rdClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <section class="dsec">
+          <h3 id="rdTitle">Survey Ready ?</h3>
+          <div class="dgrid">
+            <div class="fld c12"><label for="rdNote">Note</label><input type="text" id="rdNote" dir="auto"></div>
+          </div>
+        </section>
+      </div>
+      <footer class="dfoot">
+        <button class="btn pri" type="button" id="rdCancel">Cancel</button>
+        <button class="btn pri" type="button" id="rdConfirm">Confirm</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="expertModal" hidden>
+    <div class="dialog narrow sm" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+      <header class="dhead">
+        <h2 id="exTitle">expert selection</h2>
+        <button class="round sm" type="button" id="exClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <div class="nbar">
+          <button class="btn pri" type="button" id="exAdd">Add Note</button>
+        </div>
+
+        <div class="ncomp" id="exComp" hidden>
+          <div class="fld"><label for="exText">Note Content</label><textarea id="exText" dir="auto"></textarea></div>
+          <div class="nrow">
+            <span></span>
+            <div style="display:flex;gap:10px">
+              <button class="btn" type="button" id="exNoteCancel">Cancel</button>
+              <button class="btn pri" type="button" id="exNoteSave">Save Note</button>
+            </div>
+          </div>
+          <div class="formmsg" id="exNoteMsg" hidden></div>
+        </div>
+
+        <div class="nwrap">
+          <table class="ntable">
+            <thead><tr><th style="width:44px"><input type="checkbox" id="exAll" aria-label="Select all notes"></th><th>Note Content</th></tr></thead>
+            <tbody id="exBody"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="exPager"></div>
+
+        <section class="dsec">
+          <h3>التكليف</h3>
+          <div class="dgrid">
+            <div class="fld c12"><label for="exExpert">اسم المعاين</label><select id="exExpert"></select></div>
+            <div class="formmsg c12" id="exMsg" hidden></div>
+          </div>
+        </section>
+      </div>
+      <footer class="dfoot" style="justify-content:flex-end">
+        <button class="btn pri" type="button" id="exSubmit">Submit</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="completeModal" hidden>
+    <div class="dialog narrow sm" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+      <header class="dhead">
+        <h2 id="scTitle">survey_complete</h2>
+        <button class="round sm" type="button" id="scClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <section class="dsec">
+          <h3>survey_complete</h3>
+          <div class="dgrid">
+            <div class="fld c6"><label for="scResult">Survey Result</label><select id="scResult"></select></div>
+            <div class="fld c6"><label for="scDate">Survey Date</label><input type="datetime-local" id="scDate"></div>
+            <div class="formmsg c12" id="scMsg" hidden></div>
+          </div>
+        </section>
+      </div>
+      <footer class="dfoot">
+        <button class="btn" type="button" id="scCancel">cancel</button>
+        <button class="btn pri" type="button" id="scSubmit">Submit</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="themeModal" hidden>
+    <div class="dialog narrow sm" role="dialog" aria-modal="true" aria-labelledby="thTitle">
+      <header class="dhead">
+        <h2 id="thTitle">Customize</h2>
+        <button class="round sm" type="button" id="thClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <section class="dsec">
+          <h3>Theme</h3>
+          <div class="swgrid" id="thPresets"></div>
+        </section>
+        <section class="dsec">
+          <h3>Custom colors</h3>
+          <div class="dgrid">
+            <div class="fld c6"><label for="thBg">Page color</label><input type="color" id="thBg"></div>
+            <div class="fld c6"><label for="thAccent">Accent color</label><input type="color" id="thAccent"></div>
+          </div>
+        </section>
+      </div>
+      <footer class="dfoot">
+        <button class="btn" type="button" id="thReset">Reset</button>
+        <button class="btn pri" type="button" id="thDone">Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="confirmModal" hidden>
+    <div class="dialog narrow sm" role="alertdialog" aria-modal="true" aria-labelledby="cmTitle">
+      <header class="dhead" style="justify-content:flex-end">
+        <button class="round sm" type="button" id="cmClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <section class="dsec">
+          <h3 id="cmTitle">Delete this survey ?</h3>
+          <div class="dgrid"><p class="c12" style="margin:0;color:var(--muted)">The survey will be moved to Deleted Surveys.</p></div>
+        </section>
+      </div>
+      <footer class="dfoot">
+        <button class="btn" type="button" id="cmCancel">Cancel</button>
+        <button class="btn danger" type="button" id="cmOk">Delete</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="reportModal" hidden>
+    <div class="dialog narrow sm" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
+      <header class="dhead">
+        <h2 id="rpTitle">report_fill</h2>
+        <button class="round sm" type="button" id="rpClose" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+      </header>
+      <div class="dscroll">
+        <section class="dsec">
+          <div style="display:flex;gap:10px;align-items:flex-end">
+            <div class="fld" style="flex:1 1 auto;min-width:0"><label for="rpLink">Report Link (Google Drive)</label><input type="text" id="rpLink" dir="auto" placeholder="يرجى توفير لينك التقرير لانهاء المعاينه" autocomplete="off" style="width:100%"></div>
+            <button class="btn pri" type="button" id="rpView" style="flex:none;white-space:nowrap">View Link</button>
+          </div>
+          <p id="rpErr" style="margin:10px 0 0;color:#e5484d" hidden>Please enter a valid link, e.g. https://drive.google.com/...</p>
+        </section>
+      </div>
+      <footer class="dfoot">
+        <button class="btn" type="button" id="rpCancel">Cancel</button>
+        <button class="btn pri" type="button" id="rpSave">Save</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <section class="page" id="page">
+    <h1 id="pageTitle"></h1>
+    <p id="pageMsg">This page's content will be added next.</p>
+    <div class="plinks" id="pageLinks"></div>
+  </section>
+
+  <footer>
+    <div>Release 1.0 <a href="#" id="customizeLink">Customize</a></div>
+    <button class="round up" id="toTop" aria-label="Back to top"><svg class="i"><use href="#up"/></svg></button>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // key, label, icon, tile color, has submenu
+  var items=[
+    ['home','Home','home','#2EC4B6'],
+    ['profile','My Profile','user','#2EC4B6'],
+    ['search','General Search','gsearch','#2EC4B6'],
+    ['add','add new survey','addsurvey','#3DB67B'],
+    ['followup','follow-up module','headset','#7DBE5A',[
+      ['followup-client','client/workshop follow'],
+      ['followup-assignment','expert_assignment'],
+      ['followup-expert','expert_follow'],
+      ['pending','Pending']
+    ]],
+    ['technical','technical module','clip','#D9DE3C',[
+      ['technical-startreport','Start Report'],
+      ['technical-hardcopy','Hard Copy Send']
+    ]],
+    ['deleted','Deleted Surveys','x','#EF5350']
+  ];
+  var nav=document.getElementById('nav'), cards=document.getElementById('cards');
+
+  items.forEach(function(it){
+    var li=document.createElement('li');
+    var subHtml='';
+    if(Array.isArray(it[4])){
+      subHtml='<ul class="subnav">'+it[4].map(function(s){
+        return '<li><a href="#'+s[0]+'" data-key="'+s[0]+'">'+s[1]+'</a></li>';
+      }).join('')+'</ul>';
+    }else if(it[4]){
+      subHtml='<div class="sub">Sub-pages will be added here.</div>';
+    }
+    li.innerHTML='<a href="#'+it[0]+'" data-key="'+it[0]+'"><svg class="i"><use href="#'+it[2]+'"/></svg>'+it[1]+
+      (it[4]?'<svg class="i chev"><use href="#chev"/></svg>':'')+'</a>'+subHtml;
+    nav.appendChild(li);
+    var a=document.createElement('a');
+    a.className='card'; a.href='#'+it[0];
+    a.innerHTML='<div class="tile" style="background:'+it[3]+'"><svg class="i"><use href="#'+it[2]+'"/></svg></div><span>'+it[1]+'</span>';
+    cards.appendChild(a);
+  });
+
+  nav.addEventListener('click',function(e){
+    var a=e.target.closest('a'); if(!a)return;
+    var li=a.parentNode;
+    if(li.querySelector(':scope > .sub, :scope > .subnav')){
+      e.preventDefault();
+      li.classList.toggle('open');
+      return;
+    }
+    if(window.innerWidth<=860) document.body.classList.remove('open-side');
+  });
+
+  function route(){
+    var key=(location.hash||'#home').slice(1);
+    var flat=[];
+    items.forEach(function(x){
+      flat.push(x);
+      if(Array.isArray(x[4])) x[4].forEach(function(s){flat.push([s[0],s[1],x[2],x[3]]);});
+    });
+    var it=flat.filter(function(x){return x[0]===key})[0]||items[0];
+    nav.querySelectorAll('a').forEach(function(a){a.classList.toggle('active',a.dataset.key===it[0]);});
+    var act=nav.querySelector('a.active'), host=act&&act.closest('.subnav');
+    if(host) host.parentNode.classList.add('open');
+    var subs=Array.isArray(it[4])?it[4]:null;
+    document.getElementById('pageMsg').textContent=subs?'Choose a page:':"This page's content will be added next.";
+    document.getElementById('pageLinks').innerHTML=subs?subs.map(function(s){
+      return '<a class="btn pri" style="display:inline-grid;place-items:center;text-decoration:none" href="#'+s[0]+'">'+s[1]+'</a>';
+    }).join(''):'';
+    var view=document.getElementById('v-'+it[0]);
+    document.querySelectorAll('.view').forEach(function(v){v.style.display=(v===view)?'block':'none';});
+    document.body.classList.toggle('has-view',!!view);
+    document.body.classList.toggle('sub-page',it[0]!=='home' && !view);
+    document.getElementById('pageTitle').textContent=it[1];
+    document.title='FUTURE - '+it[1];
+  }
+    window.addEventListener('hashchange',route); route();
+
+  document.getElementById('menuBtn').addEventListener('click',function(){
+    if(window.innerWidth<=860) document.body.classList.toggle('open-side');
+    else document.body.classList.toggle('collapsed');
+  });
+  document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* ---------- General Search ---------- */
+  var cols=[
+    ['Edit','edit'],['View Details','details'],['Agenda','agenda'],
+    ['Internal Notification Number','id',true],['External Notification Number','ext'],
+    ['Assignment Date','assign'],['Actual Survey Date','actual'],['Complete Report Date','report'],
+    ['Insurance Company','ins'],['Survey Type','type'],['Client Name','client'],
+    ['Client Number','n1'],['Client Number2','n2'],['Workshop City','city'],
+    ['Survey Status','status'],['Materials','materials'],['Corporate','corp'],['Vip','vip']
+  ];
+  // Sample data: replace with your real records (e.g. from an API / APEX report)
+  var data=[];
+  var sortDir=-1, thead=document.getElementById('thead'), tbody=document.getElementById('tbody'),
+      q=document.getElementById('q'), rowsSel=document.getElementById('rowsSel');
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  thead.innerHTML='<tr>'+cols.map(function(c){
+    return '<th'+(c[2]?' class="sortable" data-sort="1" title="Sort"':'')+'>'+c[0]+(c[2]?' <svg class="i" id="sortIcon"><use href="#down"/></svg>':'')+'</th>';
+  }).join('')+'</tr>';
+
+  function cell(c,r){
+    switch(c[1]){
+      case 'edit': return '<button class="tb" type="button">edit</button>';
+      case 'details': return '<button class="tb" type="button">view details</button>';
+      case 'agenda': return '<button class="tb" type="button">view agenda</button>';
+      case 'materials': return '<button class="tb" type="button">view materials</button>';
+      default: return '<span dir="auto">'+esc(r[c[1]])+'</span>';
+    }
+  }
+  function renderTable(){
+    var term=q.value.trim().toLowerCase();
+    var list=data.filter(function(r){
+      return !term || Object.keys(r).some(function(k){return String(r[k]).toLowerCase().indexOf(term)>-1;});
+    }).sort(function(a,b){return (a.id-b.id)*sortDir;}).slice(0,parseInt(rowsSel.value,10));
+    tbody.innerHTML=list.length
+      ? list.map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+cell(c,r)+'</td>';}).join('')+'</tr>';}).join('')
+      : '<tr><td class="empty-row" colspan="'+cols.length+'">No data found</td></tr>';
+  }
+  thead.addEventListener('click',function(e){
+    if(!e.target.closest('[data-sort]'))return;
+    sortDir*=-1;
+    document.getElementById('sortIcon').style.transform=sortDir>0?'rotate(180deg)':'';
+    renderTable();
+  });
+  document.getElementById('qGo').addEventListener('click',renderTable);
+  document.getElementById('btnSearch').addEventListener('click',renderTable);
+  q.addEventListener('keydown',function(e){if(e.key==='Enter')renderTable();});
+  rowsSel.addEventListener('change',renderTable);
+
+  var n=new Date(),p=function(x){return String(x).padStart(2,'0');};
+  document.getElementById('fTo').value=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+'T'+p(n.getHours())+':'+p(n.getMinutes());
+  renderTable();
+
+  /* ---------- client/workshop follow ---------- */
+  var cfCols=[
+    ['Edit','edit'],['View Details','details'],['Agenda','agenda'],
+    ['Internal Notification Number','id'],['Assignment Date','assign',true],
+    ['Survey Type','type'],['Client Name','client'],['Client Number','n1'],['Client Number2','n2'],
+    ['Insurance Company','ins'],['Workshop City','city'],
+    ['Postpone','postpone'],['Transfer','transfer'],['Vip','vip']
+  ];
+  // Sample data: replace with your real records
+  var T='حريق و سطو', R='جاهزة للمعاينة';
+  var cfData=[];
+  var cfDir=1, cfHead=document.getElementById('cfHead'), cfBody=document.getElementById('cfBody'),
+      cfQ=document.getElementById('cfQ'), chipS=document.getElementById('chipSurvey'),
+      chipOn=document.getElementById('chipSurveyOn'), chipRemoved=false;
+
+  cfHead.innerHTML='<tr>'+cfCols.map(function(c){
+    return '<th'+(c[2]?' class="sortable" data-sort="1" title="Sort"':'')+'>'+c[0]+
+      (c[2]?' <svg class="i" id="cfSortIcon" style="transform:rotate(180deg)"><use href="#down"/></svg>':'')+'</th>';
+  }).join('')+'</tr>';
+
+  function cfCell(c,r){
+    switch(c[1]){
+      case 'edit': return '<button class="tb" type="button">edit</button>';
+      case 'details': return '<button class="tb" type="button">view details</button>';
+      case 'agenda': return '<button class="tb" type="button">view agenda</button>';
+      case 'eval': return '<button class="tb" type="button">Evaluate</button>';
+      case 'postpone': return '<button class="tb" type="button">postpone</button>';
+      case 'transfer': return '<button class="tb" type="button" dir="auto">'+esc(r.transfer)+'</button>';
+      default: return '<span dir="auto">'+esc(r[c[1]])+'</span>';
+    }
+  }
+  function cfRender(){
+    var term=cfQ.value.trim().toLowerCase();
+    var useFilter=!chipRemoved && chipOn.checked;
+    var list=cfData.filter(function(r){
+      if(useFilter && r.type!==T) return false;
+      return !term || Object.keys(r).some(function(k){return String(r[k]).toLowerCase().indexOf(term)>-1;});
+    }).sort(function(a,b){return (a.ts<b.ts?-1:a.ts>b.ts?1:0)*cfDir;});
+    cfBody.innerHTML=list.length
+      ? list.map(function(r){return '<tr'+(r.returned?' class="returned"':'')+'>'+cfCols.map(function(c){return '<td>'+cfCell(c,r)+'</td>';}).join('')+'</tr>';}).join('')
+      : '<tr><td class="empty-row" colspan="'+cfCols.length+'">No data found</td></tr>';
+    document.getElementById('cfPager').textContent=list.length?('1 - '+list.length):'';
+  }
+  cfHead.addEventListener('click',function(e){
+    if(!e.target.closest('[data-sort]'))return;
+    cfDir*=-1;
+    document.getElementById('cfSortIcon').style.transform=cfDir>0?'rotate(180deg)':'';
+    cfRender();
+  });
+  document.getElementById('cfGo').addEventListener('click',cfRender);
+  cfQ.addEventListener('keydown',function(e){if(e.key==='Enter')cfRender();});
+  chipOn.addEventListener('change',cfRender);
+  document.getElementById('chipSurveyX').addEventListener('click',function(){chipRemoved=true;chipS.style.display='none';cfRender();});
+  document.getElementById('chipStarX').addEventListener('click',function(){document.getElementById('chipStar').style.display='none';});
+  document.querySelectorAll('#v-followup-client .seg .round').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#v-followup-client .seg .round').forEach(function(x){x.classList.toggle('active',x===b);});
+    });
+  });
+  cfRender();
+
+  /* ---------- Egypt governorates & areas (shared by edit dialog + add form) ---------- */
+  // [governorate, 'area|area|...']; the governorate itself is also selectable
+  var CITY_RAW=[
+    ['القاهرة','مدينة نصر|مصر الجديدة|الزمالك|وسط البلد|جاردن سيتي|المعادي|حلوان|المقطم|التجمع الخامس|القاهرة الجديدة|الرحاب|مدينتي|الشروق|بدر|العاصمة الإدارية الجديدة|الأزبكية|شبرا|الزيتون|المطرية|عين شمس|العباسية|الوايلي|الظاهر|الأميرية|حدائق القبة|النزهة|السلام|المرج|الشرابية|روض الفرج|بولاق|السيدة زينب|الخليفة|باب الشعرية|التبين|المعصرة|15 مايو|البساتين|دار السلام|مصر القديمة|الدرب الأحمر|عابدين|الموسكي|الجمالية|منشية ناصر|الزاوية الحمراء'],
+    ['الجيزة','الدقي|المهندسين|العجوزة|الهرم|فيصل|بولاق الدكرور|إمبابة|الوراق|الطالبية|الكيت كات|المنيب|أبو النمرس|أوسيم|الشيخ زايد|6 أكتوبر|حدائق أكتوبر|الحوامدية|البدرشين|العياط|الصف|أطفيح|منشأة القناطر|كرداسة|ناهيا|القرية الذكية|الواحات البحرية|ميت عقبة'],
+    ['الإسكندرية','سموحة|سيدي جابر|محرم بك|رشدي|ستانلي|سيدي بشر|العصافرة|المنتزه|المعمورة|أبو قير|كليوباترا|الإبراهيمية|لوران|جليم|كفر عبده|باكوس|الجمرك|العجمي|العامرية|برج العرب|برج العرب الجديدة|شرق الإسكندرية|وسط الإسكندرية|غرب الإسكندرية|الورديان|القباري|المندرة|الدخيلة|كرموز|اللبان|محطة الرمل|الشاطبي|الأنفوشي'],
+    ['القليوبية','بنها|شبرا الخيمة|الخانكة|قليوب|القناطر الخيرية|شبين القناطر|طوخ|كفر شكر|العبور|الخصوص'],
+    ['الشرقية','الزقازيق|العاشر من رمضان|بلبيس|أبو حماد|أبو كبير|منيا القمح|فاقوس|ههيا|ديرب نجم|كفر صقر|الإبراهيمية|الحسينية|مشتول السوق|صان الحجر|القرين|القنايات|الصالحية الجديدة|أولاد صقر'],
+    ['الدقهلية','المنصورة|طلخا|ميت غمر|دكرنس|أجا|منية النصر|السنبلاوين|الجمالية|شربين|بلقاس|المطرية|تمي الأمديد|المنزلة|بني عبيد|نبروه|جمصة|المنصورة الجديدة|ميت سلسيل'],
+    ['البحيرة','دمنهور|كفر الدوار|رشيد|إدكو|أبو المطامير|أبو حمص|الدلنجات|المحمودية|الرحمانية|إيتاي البارود|حوش عيسى|شبراخيت|كوم حمادة|وادي النطرون|النوبارية الجديدة'],
+    ['الغربية','طنطا|المحلة الكبرى|كفر الزيات|زفتى|السنطة|قطور|بسيون|سمنود'],
+    ['المنوفية','شبين الكوم|منوف|مدينة السادات|أشمون|الباجور|قويسنا|بركة السبع|تلا|الشهداء|سرس الليان'],
+    ['كفر الشيخ','دسوق|فوه|مطوبس|بيلا|الحامول|بلطيم|سيدي سالم|قلين|الرياض|برج البرلس'],
+    ['دمياط','دمياط الجديدة|رأس البر|فارسكور|كفر سعد|الزرقا|كفر البطيخ|عزبة البرج|السرو'],
+    ['بورسعيد','بورفؤاد|الزهور|الشرق|الضواحي|العرب|المناخ|الجنوب'],
+    ['الإسماعيلية','فايد|القنطرة شرق|القنطرة غرب|التل الكبير|أبو صوير|القصاصين|الإسماعيلية الجديدة'],
+    ['السويس','الأربعين|عتاقة|فيصل|الجناين|العين السخنة'],
+    ['شمال سيناء','العريش|الشيخ زويد|رفح|بئر العبد|الحسنة|نخل'],
+    ['جنوب سيناء','الطور|شرم الشيخ|دهب|نويبع|طابا|سانت كاترين|رأس سدر|أبو رديس|أبو زنيمة'],
+    ['بني سويف','الواسطى|ناصر|إهناسيا|ببا|سمسطا|الفشن|بني سويف الجديدة'],
+    ['الفيوم','الفيوم الجديدة|طامية|سنورس|إطسا|إبشواي|يوسف الصديق'],
+    ['المنيا','ملوي|سمالوط|مغاغة|بني مزار|العدوة|مطاي|أبو قرقاص|دير مواس|المنيا الجديدة'],
+    ['أسيوط','ديروط|القوصية|أبنوب|منفلوط|أبو تيج|الغنايم|ساحل سليم|البداري|صدفا|الفتح|أسيوط الجديدة'],
+    ['سوهاج','أخميم|جرجا|طهطا|المراغة|البلينا|طما|دار السلام|المنشاة|ساقلتة|جهينة|العسيرات|سوهاج الجديدة'],
+    ['قنا','نجع حمادي|دشنا|قوص|أبو تشت|فرشوط|نقادة|الوقف|قفط|قنا الجديدة'],
+    ['الأقصر','إسنا|أرمنت|الزينية|البياضية|القرنة|الطود|طيبة الجديدة'],
+    ['أسوان','كوم أمبو|إدفو|دراو|نصر النوبة|كلابشة|أبو سمبل|أسوان الجديدة'],
+    ['البحر الأحمر','الغردقة|سفاجا|القصير|مرسى علم|رأس غارب|الشلاتين|حلايب|الجونة'],
+    ['الوادي الجديد','الخارجة|الداخلة|الفرافرة|باريس|بلاط'],
+    ['مطروح','مرسى مطروح|الحمام|العلمين|العلمين الجديدة|الضبعة|سيدي براني|السلوم|النجيلة|سيوة']
+  ];
+  var CITY_GROUPS=CITY_RAW.map(function(g){
+    var a=g[1].split('|').filter(function(x){return x && x!==g[0];});
+    return [g[0],[g[0]].concat(a)];
+  });
+  var ALL_CITIES=[''];
+  CITY_GROUPS.forEach(function(g){ALL_CITIES=ALL_CITIES.concat(g[1]);});
+  // Suggestions list: pick from it, or type any area freely
+  document.getElementById('cityList').innerHTML=CITY_GROUPS.map(function(g){
+    return g[1].map(function(c){
+      return '<option value="'+esc(c)+'" label="'+esc(g[0])+'"></option>';
+    }).join('');
+  }).join('');
+
+  /* ---------- expert_assignment ---------- */
+  var eaCols=[
+    ['Edit','edit'],['View Details','details'],['View Agenda','agenda'],
+    ['Internal Notification Number','id'],['Assignment Date','assign',true],
+    ['Insurance Company','ins'],['Survey Type','type'],['Client Name','client'],
+    ['Client Number','n1'],['Client Number2','n2'],
+    ['Workshop City','city'],['Postpone','postpone'],['Select Expert','expert'],['Vip','vip']
+  ];
+  // Sample data: replace with your real records
+  var eaData=[];
+  var eaDir=1, eaHead=document.getElementById('eaHead'), eaBody=document.getElementById('eaBody'),
+      eaQ=document.getElementById('eaQ'), eaRows=document.getElementById('eaRows');
+
+  eaHead.innerHTML='<tr>'+eaCols.map(function(c){
+    return '<th'+(c[2]?' class="sortable" data-sort="1" title="Sort"':'')+'>'+c[0]+
+      (c[2]?' <svg class="i" id="eaSortIcon" style="transform:rotate(180deg)"><use href="#down"/></svg>':'')+'</th>';
+  }).join('')+'</tr>';
+
+  function eaCell(c,r){
+    switch(c[1]){
+      case 'edit': return '<button class="tb" type="button">edit</button>';
+      case 'details': return '<button class="tb" type="button">view details</button>';
+      case 'agenda': return '<button class="tb" type="button">view agenda</button>';
+      case 'eval': return '<button class="tb" type="button">Evaluate</button>';
+      case 'postpone': return '<button class="tb" type="button">postpone</button>';
+      case 'expert': return '<button class="tb" type="button" dir="auto">تكليف المعاين</button>';
+      default: return '<span dir="auto">'+esc(r[c[1]])+'</span>';
+    }
+  }
+  function eaRender(){
+    var term=eaQ.value.trim().toLowerCase();
+    var list=eaData.filter(function(r){
+      return !term || Object.keys(r).some(function(k){return String(r[k]).toLowerCase().indexOf(term)>-1;});
+    }).sort(function(a,b){return (a.ts<b.ts?-1:a.ts>b.ts?1:0)*eaDir;}).slice(0,parseInt(eaRows.value,10));
+    eaBody.innerHTML=list.length
+      ? list.map(function(r){return '<tr>'+eaCols.map(function(c){return '<td>'+eaCell(c,r)+'</td>';}).join('')+'</tr>';}).join('')
+      : '<tr><td class="empty-row" colspan="'+eaCols.length+'">No data found</td></tr>';
+  }
+  eaHead.addEventListener('click',function(e){
+    if(!e.target.closest('[data-sort]'))return;
+    eaDir*=-1;
+    document.getElementById('eaSortIcon').style.transform=eaDir>0?'rotate(180deg)':'';
+    eaRender();
+  });
+  document.getElementById('eaGo').addEventListener('click',eaRender);
+  eaQ.addEventListener('keydown',function(e){if(e.key==='Enter')eaRender();});
+  eaRows.addEventListener('change',eaRender);
+  document.getElementById('eaChipX').addEventListener('click',function(){document.getElementById('eaChip').style.display='none';});
+  eaRender();
+
+  // which data array a table body belongs to (used by edit / view details)
+  /* ---------- expert_follow ---------- */
+  var EF_BASE=[
+    ['Edit','edit'],['Details','details'],['Agenda','agenda'],
+    ['Internal Notification Number','id',true],['Insurance Company','ins'],['Survey Type','type'],
+    ['Client Name','client'],['Client Number','n1'],['Assignment Date','assign'],['Workshop City','city'],
+    ['Expert Assignment Date','eAssign'],['التاجيل','postpone'],['Survey','complete'],['Vip','vip']
+  ];
+  // Sample data: replace with your real records
+  var EF_T='حريق و سطو';
+  var efData=[];
+  var efDir=-1, efGroupGone=false, efSurveyGone=false,
+      efHead=document.getElementById('efHead'), efBody=document.getElementById('efBody'),
+      efQ=document.getElementById('efQ'), efRows=document.getElementById('efRows'),
+      efSurveyOn=document.getElementById('efSurveyOn'), efGroupOn=document.getElementById('efGroupOn'),
+      efAnalysisOn=document.getElementById('efAnalysisOn'), efAnalysis=document.getElementById('efAnalysis');
+
+  function efGrouped(){return !efGroupGone && efGroupOn.checked;}
+  function efHeaderRow(cols,cls){
+    return '<tr'+(cls?' class="'+cls+'"':'')+'>'+cols.map(function(c){
+      return '<th'+(c[2]?' class="sortable" data-sort="1" title="Sort"':'')+'>'+c[0]+
+        (c[2]?' <svg class="i" style="transform:'+(efDir>0?'rotate(180deg)':'none')+'"><use href="#down"/></svg>':'')+'</th>';
+    }).join('')+'</tr>';
+  }
+  function efCell(c,r){
+    switch(c[1]){
+      case 'edit': return '<button class="tb" type="button">edit</button>';
+      case 'details': return '<button class="tb" type="button" data-act="details">view</button>';
+      case 'agenda': return '<button class="tb" type="button" data-act="agenda">view</button>';
+      case 'postpone': return '<button class="tb" type="button">postpone</button>';
+      case 'complete': return '<button class="tb" type="button">complete</button>';
+      default: return '<span dir="auto">'+esc(r[c[1]])+'</span>';
+    }
+  }
+  function efRender(){
+    var grouped=efGrouped(), cols=EF_BASE.slice();
+    if(!grouped) cols.splice(4,0,['Expert Name','expert']);
+    var term=efQ.value.trim().toLowerCase(), useF=!efSurveyGone && efSurveyOn.checked;
+    var list=efData.filter(function(r){
+      if(useF && r.type!==EF_T) return false;
+      return !term || Object.keys(r).some(function(k){return String(r[k]).toLowerCase().indexOf(term)>-1;});
+    }).sort(function(a,b){
+      if(grouped && a.expert!==b.expert) return a.expert<b.expert?-1:1;
+      return (a.id-b.id)*efDir;
+    }).slice(0,parseInt(efRows.value,10));
+
+    efHead.innerHTML=grouped?'':efHeaderRow(cols);
+    var html='', last=null;
+    list.forEach(function(r){
+      if(grouped && r.expert!==last){
+        last=r.expert;
+        html+='<tr class="gtitle"><td colspan="'+cols.length+'" dir="auto">Expert Name: '+esc(r.expert)+'</td></tr>'+efHeaderRow(cols,'hdr');
+      }
+      html+='<tr>'+cols.map(function(c){return '<td>'+efCell(c,r)+'</td>';}).join('')+'</tr>';
+    });
+    efBody.innerHTML=html||'<tr><td class="empty-row" colspan="'+cols.length+'">No data found</td></tr>';
+
+    if(efAnalysisOn.checked){
+      var counts={};
+      list.forEach(function(r){counts[r.expert]=(counts[r.expert]||0)+1;});
+      efAnalysis.innerHTML=Object.keys(counts).map(function(k){
+        return '<span class="pill" dir="auto">'+esc(k)+': <b>'+counts[k]+'</b></span>';
+      }).join('');
+      efAnalysis.hidden=false;
+    }else{ efAnalysis.hidden=true; }
+  }
+  document.getElementById('efTable').addEventListener('click',function(e){
+    if(!e.target.closest('[data-sort]')) return;
+    efDir*=-1; efRender();
+  });
+  document.getElementById('efGo').addEventListener('click',efRender);
+  efQ.addEventListener('keydown',function(e){if(e.key==='Enter')efRender();});
+  efRows.addEventListener('change',efRender);
+  efSurveyOn.addEventListener('change',efRender);
+  efGroupOn.addEventListener('change',efRender);
+  efAnalysisOn.addEventListener('change',efRender);
+  document.getElementById('efSurveyX').addEventListener('click',function(){
+    efSurveyGone=true; document.getElementById('efChipSurvey').style.display='none'; efRender();
+  });
+  document.getElementById('efGroupX').addEventListener('click',function(){
+    efGroupGone=true; document.getElementById('efChipGroup').style.display='none'; efRender();
+  });
+  document.getElementById('efStarX').addEventListener('click',function(){
+    document.getElementById('efChipStar').style.display='none';
+  });
+  efRender();
+
+  /* ---------- Hard Copy Send ---------- */
+  var HC_COLS=[
+    ['Edit','edit'],['View Details','details'],['Agenda','agenda'],
+    ['Internal Notification Number','id',true],['Technical Transfer Date','tech'],['Survey Type','type'],
+    ['Client Name','client'],['Assignment Date','assign'],['Workshop City','city'],
+    ['Insurance Company','ins'],['Expert Name','expert'],['','sel'],['View Materials','materials']
+  ];
+  // Sample data: replace with your real records
+  var hcData=[];
+  var hcDir=-1, hcPrintedGone=false, hcList=[],
+      hcHead=document.getElementById('hcHead'), hcBody=document.getElementById('hcBody'),
+      hcQ=document.getElementById('hcQ'), hcRows=document.getElementById('hcRows'),
+      hcFrom=document.getElementById('hcFrom'), hcTo=document.getElementById('hcTo'),
+      hcPrintedOn=document.getElementById('hcPrintedOn');
+  hcFrom.value='2022-08-18T00:00';
+  hcTo.value=nowLocal();
+
+  function hcHeaderHtml(){
+    return '<tr>'+HC_COLS.map(function(c){
+      if(c[1]==='sel') return '<th><input type="checkbox" id="hcAll" aria-label="Select all"></th>';
+      return '<th'+(c[2]?' class="sortable" data-sort="1" title="Sort"':'')+'>'+c[0]+
+        (c[2]?' <svg class="i" style="transform:'+(hcDir>0?'rotate(180deg)':'none')+'"><use href="#down"/></svg>':'')+'</th>';
+    }).join('')+'</tr>';
+  }
+  function hcCell(c,r){
+    switch(c[1]){
+      case 'edit': return '<button class="tb" type="button">edit</button>';
+      case 'details': return '<button class="tb" type="button">view details</button>';
+      case 'agenda': return '<button class="tb" type="button">view agenda</button>';
+      case 'eval': return '<button class="tb" type="button">Evaluate</button>';
+      case 'materials': return '<button class="tb" type="button"'+(r.reportLink?'':' disabled title="No link saved"')+'>view materials</button>';
+      case 'sel': return '<input type="checkbox" class="hcchk" data-id="'+r.id+'"'+((r.sel||r.sent)?' checked':'')+(r.sent?' disabled':'')+' aria-label="Select row">';
+      default: return '<span dir="auto">'+esc(r[c[1]])+'</span>';
+    }
+  }
+  function hcRender(){
+    var term=hcQ.value.trim().toLowerCase(), from=hcFrom.value, to=hcTo.value,
+        max=hcRows.value==='All'?Infinity:parseInt(hcRows.value,10),
+        showPrinted=!hcPrintedGone && hcPrintedOn.checked;
+    hcList=hcData.filter(function(r){
+      if(from && r.ts<from) return false;
+      if(to && r.ts>to) return false;
+      return !term || Object.keys(r).some(function(k){return String(r[k]).toLowerCase().indexOf(term)>-1;});
+    }).sort(function(a,b){return (a.id-b.id)*hcDir;}).slice(0,max);
+
+    hcHead.innerHTML=hcHeaderHtml();
+    hcBody.innerHTML=hcList.length
+      ? hcList.map(function(r){
+          var cls=r.sent?'sent':(showPrinted&&r.printed?'printed':'');
+          return '<tr'+(cls?' class="'+cls+'"':'')+'>'+HC_COLS.map(function(c){return '<td>'+hcCell(c,r)+'</td>';}).join('')+'</tr>';
+        }).join('')
+      : '<tr><td class="empty-row" colspan="'+HC_COLS.length+'">No data found</td></tr>';
+    var all=document.getElementById('hcAll'), free=hcList.filter(function(r){return !r.sent;});
+    if(all) all.checked=free.length>0 && free.every(function(r){return r.sel;});
+  }
+  document.getElementById('hcTable').addEventListener('click',function(e){
+    if(e.target.closest('[data-sort]')){hcDir*=-1; hcRender();}
+  });
+  document.getElementById('hcTable').addEventListener('change',function(e){
+    var t=e.target;
+    if(t.id==='hcAll'){
+      hcList.forEach(function(r){if(!r.sent) r.sel=t.checked;});
+      hcRender();
+    }else if(t.classList.contains('hcchk')){
+      var row=hcData.filter(function(r){return r.id===parseInt(t.dataset.id,10);})[0];
+      if(row){row.sel=t.checked; hcRender();}
+    }
+  });
+  document.getElementById('hcSend').addEventListener('click',function(){
+    var chosen=hcData.filter(function(r){return r.sel && !r.sent;});
+    if(!chosen.length){showToast('Select at least one row first');return;}
+    chosen.forEach(function(r){r.sent=true; r.sentAt=new Date().toISOString();});
+    hcRender();
+    showToast(chosen.length+(chosen.length===1?' survey':' surveys')+' marked as sent');
+  });
+  document.getElementById('hcCancel').addEventListener('click',function(){
+    hcData.forEach(function(r){if(!r.sent) r.sel=false;});
+    hcRender();
+  });
+  document.getElementById('hcSearch').addEventListener('click',hcRender);
+  document.getElementById('hcGo').addEventListener('click',hcRender);
+  hcQ.addEventListener('keydown',function(e){if(e.key==='Enter')hcRender();});
+  hcRows.addEventListener('change',hcRender);
+  hcPrintedOn.addEventListener('change',hcRender);
+  document.getElementById('hcPrintedX').addEventListener('click',function(){
+    hcPrintedGone=true; document.getElementById('hcChipPrinted').style.display='none'; hcRender();
+  });
+  hcRender();
+
+  function rowIdOf(tr){return tr.dataset.id?parseInt(tr.dataset.id,10):parseInt(tr.children[3].textContent,10);}
+  var pdData=[], dlData=[], spData=[];
+  function tbodyList(id){return id==='cfBody'?cfData:id==='eaBody'?eaData:id==='efBody'?efData:id==='hcBody'?hcData:id==='pdBody'?pdData:id==='dlBody'?dlData:id==='spBody'?spData:data;}
+  function dropFrom(arr,row){var i=arr.indexOf(row); if(i>-1) arr.splice(i,1);}
+  function dateStr(d){
+    var mon=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()];
+    return String(d.getDate()).padStart(2,'0')+'-'+mon+'-'+d.getFullYear()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  }
+  function tsStr(d){
+    var z=function(x){return String(x).padStart(2,'0');};
+    return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes());
+  }
+  function refreshAll(){renderTable(); cfRender(); eaRender(); efRender(); spRender(); hcRender(); pdRender(); dlRender();}
+
+  /* ---------- edit dialog ---------- */
+  var modal=document.getElementById('surveyModal'), sf={}, editing=null, lastBtn=null;
+  ['Type','Ins','Client','Resp','Corp','C1','C2','Vip','Details','Market','City'].forEach(function(k){
+    sf[k]=document.getElementById('sf'+k);
+  });
+  // Dropdown lists: sample values taken from your screens, extend as needed
+  var opts={
+    Type:['حريق و سطو','رفع توصيات'],
+    Ins:['المصرية للتأمين التكافلي','المهندس للتأمين الرئيسي','المهندس للتأمين فرع عماد الدين','المهندس للتأمين فرع التجمع','المهندس للتأمين فرع طنطا','المهندس للتأمين فرع العصافرة','مصر للتأمين - المنطقة الشمالية','مصر للتأمين - المنطقة الجنوبية','مصر للتأمين - سوهاج','مصر للتأمين - المنيا','مصر للتأمين - طنطا','وثاق للتأمين','الجمعية المصرية للتأمين التعاوني'],
+    Corp:['No','Yes'],
+    City:ALL_CITIES
+  };
+  function fillSelect(sel,list,val){
+    var l=list.slice();
+    if(val && l.indexOf(val)<0) l.push(val);
+    sel.innerHTML=l.map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+'</option>';}).join('');
+    sel.value=val||l[0];
+  }
+  function openEdit(row,btn){
+    editing=row; lastBtn=btn;
+    fillSelect(sf.Type,opts.Type,row.type);
+    fillSelect(sf.Ins,opts.Ins,row.ins);
+    sf.Client.value=row.client||'';
+    sf.Resp.value=row.responsible||'';
+    fillSelect(sf.Corp,opts.Corp,row.corp==='Y'?'Yes':'No');
+    sf.C1.value=row.n1||'';
+    sf.C2.value=row.n2||'';
+    sf.Vip.checked=row.vip==='Y';
+    sf.Details.value=row.details||'';
+    sf.Market.value=row.market||'';
+    var cv=row.city==='null'?'':(row.city||'');
+    sf.City.value=cv;
+    document.getElementById('dlgDelete').hidden=!(btn && btn.closest('#cfBody'));
+    modal.hidden=false;
+    document.body.style.overflow='hidden';
+    sf.Type.focus();
+  }
+  function closeEdit(){
+    modal.hidden=true;
+    document.body.style.overflow='';
+    if(lastBtn && document.body.contains(lastBtn)) lastBtn.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || b.textContent.trim()!=='edit') return;
+    var tr=b.closest('tr'), id=rowIdOf(tr);
+    var list=tbodyList(tr.parentNode.id);
+    var row=list.filter(function(r){return r.id===id;})[0];
+    if(row) openEdit(row,b);
+  });
+  document.getElementById('dlgApply').addEventListener('click',function(){
+    var r=editing; if(!r) return;
+    r.type=sf.Type.value; r.ins=sf.Ins.value;
+    r.client=sf.Client.value.trim(); r.responsible=sf.Resp.value.trim();
+    r.corp=sf.Corp.value==='Yes'?'Y':'N';
+    r.n1=sf.C1.value.trim(); r.n2=sf.C2.value.trim();
+    r.vip=sf.Vip.checked?'Y':'N';
+    r.details=sf.Details.value; r.market=sf.Market.value; r.city=sf.City.value.trim();
+    closeEdit(); refreshAll(); hcRender();
+  });
+  document.getElementById('dlgCancel').addEventListener('click',closeEdit);
+  document.getElementById('dlgClose').addEventListener('click',closeEdit);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeEdit();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden&&cmModal.hidden)closeEdit();});
+
+  /* ---------- survey_detail (view details) ---------- */
+  var dModal=document.getElementById('detailModal'), dBody=document.getElementById('dtBody'), dBtn=null;
+  // [label, field key in the row object, grid columns out of 12]
+  var sections=[
+    ['Survey',[
+      ['Insurance Company','ins',6],['Assignment Date','assign',6],
+      ['Survey Type','type',4],['Corporate','corp',4],['VIP','vip',4]
+    ]],
+    ['Client',[
+      ['Client Name','client',4],['Client Number','n1',4],['Client Number2','n2',4]
+    ]],
+    ['Survey location',[
+      ['Workshop City','city',6]
+    ]]
+  ];
+  function openDetails(row,btn){
+    dBtn=btn;
+    dBody.innerHTML=sections.map(function(s){
+      return '<section class="dsec"><h3>'+s[0]+'</h3><div class="dgrid">'+s[1].map(function(f){
+        var v=row[f[1]];
+        if(f[1]==='corp'||f[1]==='vip') v=v||'N';
+        if(f[1]==='city'&&v==='null') v='';
+        return '<div class="dv" style="grid-column:span '+f[2]+'"><small>'+f[0]+'</small><span dir="auto">'+esc(v)+'</span></div>';
+      }).join('')+'</div></section>';
+    }).join('');
+    dBody.scrollTop=0;
+    dModal.hidden=false;
+    document.body.style.overflow='hidden';
+    document.getElementById('dtClose').focus();
+  }
+  function closeDetails(){
+    dModal.hidden=true;
+    document.body.style.overflow='';
+    if(dBtn && document.body.contains(dBtn)) dBtn.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || (b.textContent.trim()!=='view details' && b.dataset.act!=='details')) return;
+    var tr=b.closest('tr'), id=rowIdOf(tr);
+    var list=tbodyList(tr.parentNode.id);
+    var row=list.filter(function(r){return r.id===id;})[0];
+    if(row) openDetails(row,b);
+  });
+  document.getElementById('dtCancel').addEventListener('click',closeDetails);
+  document.getElementById('dtClose').addEventListener('click',closeDetails);
+  dModal.addEventListener('click',function(e){if(e.target===dModal)closeDetails();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dModal.hidden)closeDetails();});
+
+  /* ---------- add new survey (page) ---------- */
+  var ad={};
+  ['Type','Ins','Client','Resp','C1','C2','State','Details','City'].forEach(function(k){
+    ad[k]=document.getElementById('ad'+k);
+  });
+  var states=['جاري التنسيق مع العميل','تم التنسيق'];
+  function optHtml(list,placeholder){
+    return (placeholder!==undefined?'<option value="">'+esc(placeholder)+'</option>':'')+
+      list.filter(Boolean).map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+'</option>';}).join('');
+  }
+  function resetAdd(){
+    ad.Type.innerHTML=optHtml(opts.Type);
+    ad.Ins.innerHTML=optHtml(opts.Ins,'اختر الشركة');
+    ad.State.innerHTML=optHtml(states);
+    ad.City.value='';
+    ['Client','Resp','C1','C2','Details'].forEach(function(k){ad[k].value='';});
+    document.getElementById('adMsg').hidden=true;
+  }
+  resetAdd();
+
+  function two(x){return String(x).padStart(2,'0');}
+  document.getElementById('adCreate').addEventListener('click',function(){
+    var msg=document.getElementById('adMsg');
+    var missing=!ad.Type.value?ad.Type:!ad.Ins.value?ad.Ins:!ad.Client.value.trim()?ad.Client:null;
+    if(missing){
+      msg.textContent='Please fill Survey Type, Insurance Company and Client Name.';
+      msg.hidden=false; missing.focus(); return;
+    }
+    var now=new Date(),
+        mon=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][now.getMonth()],
+        nextId=Math.max.apply(null,[0].concat(data,cfData,eaData,efData,hcData,pdData,dlData).map(function(r){return typeof r==='number'?r:r.id;}))+1;
+    var row={
+      id:nextId, ext:'', actual:'', report:'',
+      assign:dateStr(now), ts:tsStr(now),
+      ins:ad.Ins.value, type:ad.Type.value, client:ad.Client.value.trim(), responsible:ad.Resp.value.trim(),
+      n1:ad.C1.value.trim(), n2:ad.C2.value.trim(), city:ad.City.value.trim(), status:ad.State.value,
+      corp:'N', vip:'N', details:ad.Details.value, transfer:R
+    };
+    data.push(row);
+    var toCf=(ad.State.value===states[0]);
+    (toCf?cfData:eaData).push(row);
+    resetAdd(); refreshAll();
+    showToast('Survey '+nextId+' added to '+(toCf?'client/workshop follow':'expert_assignment'));
+    location.hash=toCf?'followup-client':'followup-assignment';
+  });
+  document.getElementById('adCancel').addEventListener('click',function(){resetAdd();location.hash='home';});
+
+  /* ---------- survey_note (view agenda) ---------- */
+  var nModal=document.getElementById('noteModal'), ntBody=document.getElementById('ntBody'),
+      ntHead=document.getElementById('ntHead'),
+      ntComp=document.getElementById('ntComp'), ntText=document.getElementById('ntText'),
+      ntInternal=document.getElementById('ntInternal'), ntMsg=document.getElementById('ntMsg'),
+      nRow=null, nBtn=null, nDir=-1;
+
+  ntHead.innerHTML='<tr><th class="sortable" data-sort="1" title="Sort">Note Date <svg class="i" id="ntSortIcon"><use href="#down"/></svg></th><th>Note Content</th><th>User Name</th><th>Is Internal</th></tr>';
+
+  function ntRender(){
+    var list=((nRow&&nRow.notes)||[]).slice().sort(function(a,b){return (a.ts<b.ts?-1:a.ts>b.ts?1:0)*nDir;});
+    ntBody.innerHTML=list.length
+      ? list.map(function(n){
+          return '<tr><td style="white-space:nowrap">'+esc(n.date)+'</td><td class="nc" dir="auto">'+esc(n.content)+'</td><td>'+esc(n.user)+'</td><td>'+esc(n.internal)+'</td></tr>';
+        }).join('')
+      : '<tr><td class="empty-row" colspan="4">No notes yet</td></tr>';
+  }
+  function openNotes(row,btn){
+    nRow=row; nBtn=btn; ntComp.hidden=true; ntMsg.hidden=true;
+    ntRender();
+    nModal.hidden=false;
+    document.body.style.overflow='hidden';
+    document.getElementById('ntClose').focus();
+  }
+  function closeNotes(){
+    nModal.hidden=true;
+    document.body.style.overflow='';
+    if(nBtn && document.body.contains(nBtn)) nBtn.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || (b.textContent.trim()!=='view agenda' && b.dataset.act!=='agenda')) return;
+    var tr=b.closest('tr'), id=rowIdOf(tr);
+    var row=tbodyList(tr.parentNode.id).filter(function(r){return r.id===id;})[0];
+    if(row) openNotes(row,b);
+  });
+
+  document.getElementById('ntAdd').addEventListener('click',function(){
+    ntText.value=''; ntInternal.checked=false; ntMsg.hidden=true;
+    ntComp.hidden=false; ntText.focus();
+  });
+  document.getElementById('ntCancel').addEventListener('click',function(){ntComp.hidden=true;});
+  document.getElementById('ntSave').addEventListener('click',function(){
+    var text=ntText.value.trim();
+    if(!text){ntMsg.textContent='Please write the note first.';ntMsg.hidden=false;ntText.focus();return;}
+    var now=new Date(),
+        mon=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][now.getMonth()];
+    (nRow.notes=nRow.notes||[]).push({
+      ts:now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate())+'T'+two(now.getHours())+':'+two(now.getMinutes())+':'+two(now.getSeconds()),
+      date:two(now.getDate())+'-'+mon+'-'+now.getFullYear()+' '+two(now.getHours())+':'+two(now.getMinutes()),
+      content:text, user:'AHMED.REDA', internal:ntInternal.checked?'Y':'N'
+    });
+    ntComp.hidden=true; nDir=-1;
+    document.getElementById('ntSortIcon').style.transform='';
+    ntRender();
+  });
+
+  ntHead.addEventListener('click',function(e){
+    if(!e.target.closest('[data-sort]'))return;
+    nDir*=-1;
+    document.getElementById('ntSortIcon').style.transform=nDir>0?'rotate(180deg)':'';
+    ntRender();
+  });
+  document.getElementById('ntClose').addEventListener('click',closeNotes);
+  nModal.addEventListener('click',function(e){if(e.target===nModal)closeNotes();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!nModal.hidden)closeNotes();});
+
+  /* ---------- postpone ---------- */
+  var pModal=document.getElementById('postponeModal'), ppReason=document.getElementById('ppReason'),
+      ppResult=document.getElementById('ppResult'), ppWithDate=document.getElementById('ppWithDate'),
+      ppDateWrap=document.getElementById('ppDateWrap'), ppDate=document.getElementById('ppDate'),
+      ppMsg=document.getElementById('ppMsg'), toastEl=document.getElementById('toast'),
+      pRow=null, pBtn=null, toastTimer=null;
+  var POSTPONE_RESULTS=['تأجيل بالتاريخ فقط','تأجيل المعاينة بدون معاين'];
+  ppResult.innerHTML=optHtml(POSTPONE_RESULTS,'اختر نتيجة التأجيل');
+
+  function showToast(t){
+    toastEl.textContent=t; toastEl.hidden=false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.hidden=true;},2600);
+  }
+  function openPostpone(row,btn){
+    pRow=row; pBtn=btn;
+    ppReason.value=''; ppResult.value=''; ppWithDate.checked=false; ppDate.value='';
+    ppDateWrap.hidden=true; ppMsg.hidden=true;
+    pModal.hidden=false;
+    document.body.style.overflow='hidden';
+    ppReason.focus();
+  }
+  function closePostpone(){
+    pModal.hidden=true;
+    document.body.style.overflow='';
+    if(pBtn && document.body.contains(pBtn)) pBtn.focus();
+  }
+  function showDate(){ppWithDate.checked=true; ppDateWrap.hidden=false;}
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || b.textContent.trim()!=='postpone') return;
+    var tr=b.closest('tr'), id=rowIdOf(tr);
+    var row=tbodyList(tr.parentNode.id).filter(function(r){return r.id===id;})[0];
+    if(row) openPostpone(row,b);
+  });
+  ppWithDate.addEventListener('change',function(){
+    ppDateWrap.hidden=!ppWithDate.checked;
+    if(ppWithDate.checked) ppDate.focus();
+  });
+  ppResult.addEventListener('change',function(){
+    if(ppResult.value===POSTPONE_RESULTS[0]) showDate();
+  });
+  document.getElementById('ppSubmit').addEventListener('click',function(){
+    if(!ppResult.value){
+      ppMsg.textContent='Please choose the postpone result.'; ppMsg.hidden=false; ppResult.focus(); return;
+    }
+    var needDate=ppWithDate.checked || ppResult.value===POSTPONE_RESULTS[0];
+    if(needDate && !ppDate.value){
+      showDate();
+      ppMsg.textContent='Please choose the postpone date.'; ppMsg.hidden=false; ppDate.focus(); return;
+    }
+    var pp={
+      reason:ppReason.value.trim(), result:ppResult.value,
+      date:needDate?ppDate.value:'', at:new Date().toISOString()
+    };
+    (pRow.postpones=pRow.postpones||[]).push(pp);
+    delete pRow.returned;
+    if(pp.result===POSTPONE_RESULTS[1]){
+      // postponed without an inspector: back to client/workshop follow
+      delete pRow.pending; delete pRow.expert; delete pRow.eAssign; delete pRow.assignment;
+      pRow.status='جاري التنسيق مع العميل'; pRow.transfer=pRow.transfer||R;
+      if(!pRow.ts) pRow.ts=tsStr(new Date());
+      [eaData,efData,spData,pdData].forEach(function(a){dropFrom(a,pRow);});
+      if(cfData.indexOf(pRow)<0) cfData.push(pRow);
+      closePostpone();
+      refreshAll();
+      showToast('Postponed without inspector: back to client/workshop follow');
+    }else{
+      pRow.pending=pp; pRow.status='مؤجلة';
+      [cfData,eaData,efData,spData].forEach(function(a){dropFrom(a,pRow);});
+      if(pdData.indexOf(pRow)<0) pdData.push(pRow);
+      closePostpone();
+      refreshAll();
+      showToast('Postponed: moved to Pending');
+    }
+  });
+  document.getElementById('ppClose').addEventListener('click',closePostpone);
+  pModal.addEventListener('click',function(e){if(e.target===pModal)closePostpone();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pModal.hidden)closePostpone();});
+
+  /* ---------- Survey Ready ? (جاهزة للمعاينة) ---------- */
+  var rModal=document.getElementById('readyModal'), rNote=document.getElementById('rdNote'), rRow=null, rBtn=null;
+
+  function openReady(row,btn){
+    rRow=row; rBtn=btn; rNote.value='';
+    rModal.hidden=false;
+    document.body.style.overflow='hidden';
+    rNote.focus();
+  }
+  function closeReady(){
+    rModal.hidden=true;
+    document.body.style.overflow='';
+    if(rBtn && document.body.contains(rBtn)) rBtn.focus();
+  }
+  function confirmReady(){
+    var text=rNote.value.trim(), now=new Date(),
+        mon=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][now.getMonth()];
+    rRow.ready={note:text, at:now.toISOString()};
+    if(text){
+      (rRow.notes=rRow.notes||[]).push({
+        ts:now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate())+'T'+two(now.getHours())+':'+two(now.getMinutes())+':'+two(now.getSeconds()),
+        date:two(now.getDate())+'-'+mon+'-'+now.getFullYear()+' '+two(now.getHours())+':'+two(now.getMinutes()),
+        content:text, user:'AHMED.REDA', internal:'N'
+      });
+    }
+    rRow.status='تم التنسيق'; delete rRow.returned;
+    dropFrom(cfData,rRow);
+    if(eaData.indexOf(rRow)<0){ if(!rRow.ts) rRow.ts=tsStr(now); eaData.push(rRow); }
+    closeReady();
+    refreshAll();
+    showToast('Survey moved to expert_assignment');
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || b.textContent.trim()!=='جاهزة للمعاينة') return;
+    var tr=b.closest('tr'), id=rowIdOf(tr);
+    var row=tbodyList(tr.parentNode.id).filter(function(r){return r.id===id;})[0];
+    if(row) openReady(row,b);
+  });
+  document.getElementById('rdConfirm').addEventListener('click',confirmReady);
+  document.getElementById('rdCancel').addEventListener('click',closeReady);
+  document.getElementById('rdClose').addEventListener('click',closeReady);
+  rNote.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();confirmReady();}});
+  rModal.addEventListener('click',function(e){if(e.target===rModal)closeReady();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rModal.hidden)closeReady();});
+
+  /* ---------- expert selection (تكليف المعاين) ---------- */
+  var EXPERTS=['خالد حامد','محمد حسني','احمد الشيخ اسيوط','احمد عبد السلام','مصطفي يحيي','احمد ياسين','اشرف محمود الدلتا','ايمن سامي','سمير خالد','محمد زيادة','محمد عيد','ماجد محمود','خالد عيد','احمد رضا'];
+  var xModal=document.getElementById('expertModal'), xBody=document.getElementById('exBody'),
+      xAll=document.getElementById('exAll'), xExpert=document.getElementById('exExpert'),
+      xComp=document.getElementById('exComp'), xText=document.getElementById('exText'),
+      xNoteMsg=document.getElementById('exNoteMsg'), xMsg=document.getElementById('exMsg'),
+      xPager=document.getElementById('exPager'), xRow=null, xBtn=null, xList=[];
+  xExpert.innerHTML=optHtml(EXPERTS,'اختر المعاين');
+
+  function newNote(text,internal){
+    var now=new Date(),
+        mon=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][now.getMonth()];
+    return {
+      ts:now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate())+'T'+two(now.getHours())+':'+two(now.getMinutes())+':'+two(now.getSeconds()),
+      date:two(now.getDate())+'-'+mon+'-'+now.getFullYear()+' '+two(now.getHours())+':'+two(now.getMinutes()),
+      content:text, user:'AHMED.REDA', internal:internal
+    };
+  }
+  function xRender(){
+    xList=((xRow&&xRow.notes)||[]).slice().sort(function(a,b){return a.ts<b.ts?1:a.ts>b.ts?-1:0;});
+    xBody.innerHTML=xList.length
+      ? xList.map(function(n,i){
+          return '<tr><td><input type="checkbox" class="xchk" data-i="'+i+'" aria-label="Select note"></td><td class="nc" dir="auto">'+esc(n.content)+'</td></tr>';
+        }).join('')
+      : '<tr><td class="empty-row" colspan="2">No notes yet</td></tr>';
+    xAll.checked=false;
+    xPager.textContent=xList.length?('1 - '+xList.length):'';
+  }
+  function openExpert(row,btn){
+    xRow=row; xBtn=btn;
+    xExpert.value=''; xComp.hidden=true; xNoteMsg.hidden=true; xMsg.hidden=true;
+    xRender();
+    xModal.hidden=false;
+    document.body.style.overflow='hidden';
+    document.getElementById('exClose').focus();
+  }
+  function closeExpert(){
+    xModal.hidden=true;
+    document.body.style.overflow='';
+    if(xBtn && document.body.contains(xBtn)) xBtn.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || b.textContent.trim()!=='تكليف المعاين') return;
+    var tr=b.closest('tr'), id=rowIdOf(tr);
+    var row=tbodyList(tr.parentNode.id).filter(function(r){return r.id===id;})[0];
+    if(row) openExpert(row,b);
+  });
+
+  document.getElementById('exAdd').addEventListener('click',function(){
+    xText.value=''; xNoteMsg.hidden=true; xComp.hidden=false; xText.focus();
+  });
+  document.getElementById('exNoteCancel').addEventListener('click',function(){xComp.hidden=true;});
+  document.getElementById('exNoteSave').addEventListener('click',function(){
+    var text=xText.value.trim();
+    if(!text){xNoteMsg.textContent='Please write the note first.';xNoteMsg.hidden=false;xText.focus();return;}
+    (xRow.notes=xRow.notes||[]).push(newNote(text,'N'));
+    xComp.hidden=true;
+    xRender();
+  });
+  xAll.addEventListener('change',function(){
+    xBody.querySelectorAll('.xchk').forEach(function(c){c.checked=xAll.checked;});
+  });
+  document.getElementById('exSubmit').addEventListener('click',function(){
+    if(!xExpert.value){
+      xMsg.textContent='Please choose the inspector.'; xMsg.hidden=false; xExpert.focus(); return;
+    }
+    var picked=[].slice.call(xBody.querySelectorAll('.xchk:checked')).map(function(c){
+      return xList[parseInt(c.dataset.i,10)].content;
+    });
+    var now=new Date();
+    xRow.assignment={expert:xExpert.value, notes:picked, at:now.toISOString()};
+    var name=xExpert.value;
+    xRow.expert=name; xRow.eAssign=dateStr(now); xRow.status='تم تكليف المعاين'; delete xRow.returned;
+    dropFrom(eaData,xRow);
+    if(efData.indexOf(xRow)<0) efData.push(xRow);
+    closeExpert();
+    refreshAll();
+    showToast('Inspector assigned: '+name+' - moved to expert_follow');
+  });
+  document.getElementById('exClose').addEventListener('click',closeExpert);
+  xModal.addEventListener('click',function(e){if(e.target===xModal)closeExpert();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!xModal.hidden)closeExpert();});
+
+  /* ---------- survey_complete (expert_follow) ---------- */
+  var SURVEY_RESULTS=['تمت','لم تتم'];
+  var cModal=document.getElementById('completeModal'), scResult=document.getElementById('scResult'),
+      scDate=document.getElementById('scDate'), scMsg=document.getElementById('scMsg'), scRow=null, scBtn=null;
+  scResult.innerHTML=optHtml(SURVEY_RESULTS,'Survey Result');
+
+  function nowLocal(){
+    var n=new Date();
+    return n.getFullYear()+'-'+two(n.getMonth()+1)+'-'+two(n.getDate())+'T'+two(n.getHours())+':'+two(n.getMinutes());
+  }
+  function openComplete(row,btn){
+    scRow=row; scBtn=btn;
+    scResult.value=''; scDate.value=nowLocal(); scMsg.hidden=true;
+    cModal.hidden=false;
+    document.body.style.overflow='hidden';
+    scResult.focus();
+  }
+  function closeComplete(){
+    cModal.hidden=true;
+    document.body.style.overflow='';
+    if(scBtn && document.body.contains(scBtn)) scBtn.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || b.textContent.trim()!=='complete') return;
+    var tr=b.closest('tr'), id=rowIdOf(tr);
+    var row=tbodyList(tr.parentNode.id).filter(function(r){return r.id===id;})[0];
+    if(row) openComplete(row,b);
+  });
+  document.getElementById('scSubmit').addEventListener('click',function(){
+    if(!scResult.value){
+      scMsg.textContent='Please choose the survey result.'; scMsg.hidden=false; scResult.focus(); return;
+    }
+    if(!scDate.value){
+      scMsg.textContent='Please choose the survey date.'; scMsg.hidden=false; scDate.focus(); return;
+    }
+    var res=scResult.value;
+    scRow.completion={result:res, date:scDate.value, at:new Date().toISOString()};
+    closeComplete();
+    if(res==='تمت'){
+      var now=new Date();
+      scRow.tech=dateStr(now); scRow.techTs=tsStr(now); scRow.result=res; scRow.status='تمت المعاينة';
+      if(!scRow.ts) scRow.ts=tsStr(now);
+      dropFrom(efData,scRow);
+      if(spData.indexOf(scRow)<0) spData.push(scRow);
+      refreshAll();
+      showToast('Survey completed - moved to Start Report');
+    }else{
+      refreshAll();
+      showToast('Survey closed: '+res);
+    }
+  });
+  document.getElementById('scCancel').addEventListener('click',closeComplete);
+  document.getElementById('scClose').addEventListener('click',closeComplete);
+  cModal.addEventListener('click',function(e){if(e.target===cModal)closeComplete();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cModal.hidden)closeComplete();});
+
+  /* ---------- Customize (page colors) ---------- */
+  var THEMES=[
+    {key:'light',name:'Light',bg:'#E8ECF2',accent:'#1F6FD6'},
+    {key:'dark',name:'Dark',bg:'#2B2F3A',accent:'#4C9AFF'},
+    {key:'ocean',name:'Ocean',bg:'#DCE9F2',accent:'#0E7C9B'},
+    {key:'forest',name:'Forest',bg:'#E1EDE5',accent:'#2E8B57'},
+    {key:'rose',name:'Rose',bg:'#F1E3E8',accent:'#C2416B'}
+  ];
+  var THEME_VARS=['--bg','--light','--dark','--ink','--muted','--soft','--blue','--blue-2','--sentbg','--sentfg'];
+  var thModal=document.getElementById('themeModal'), thBg=document.getElementById('thBg'),
+      thAccent=document.getElementById('thAccent'), thPresets=document.getElementById('thPresets'),
+      thBtn=null, theme={key:'light',bg:THEMES[0].bg,accent:THEMES[0].accent};
+
+  function hex2rgb(h){
+    h=h.replace('#','');
+    if(h.length===3) h=h.split('').map(function(c){return c+c;}).join('');
+    return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});
+  }
+  function rgb2hex(a){
+    return '#'+a.map(function(v){return Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0');}).join('');
+  }
+  function mix(h1,h2,t){
+    var a=hex2rgb(h1), b=hex2rgb(h2);
+    return rgb2hex(a.map(function(v,i){return v+(b[i]-v)*t;}));
+  }
+  function lum(h){var a=hex2rgb(h);return (0.299*a[0]+0.587*a[1]+0.114*a[2])/255;}
+
+  function paintTheme(){
+    var root=document.documentElement;
+    if(theme.key==='light'){
+      THEME_VARS.forEach(function(v){root.style.removeProperty(v);});
+      root.style.colorScheme='';
+      return;
+    }
+    var dark=lum(theme.bg)<0.5, set=function(k,v){root.style.setProperty(k,v);};
+    set('--bg',theme.bg);
+    set('--light',dark?mix(theme.bg,'#ffffff',.07):'#ffffff');
+    set('--dark',dark?mix(theme.bg,'#000000',.38):mix(theme.bg,'#000000',.15));
+    set('--ink',dark?'#E8ECF2':'#1B1F2A');
+    set('--muted',dark?'#9AA3B8':'#7C8497');
+    set('--soft',dark?'#C6CEDF':'#4A5370');
+    set('--blue',theme.accent);
+    set('--blue-2',mix(theme.accent,'#ffffff',.35));
+    set('--sentbg',dark?'#5A2A2E':'#F5CFCF');
+    set('--sentfg',dark?'#FFB4B4':'#9B1C1C');
+    root.style.colorScheme=dark?'dark':'light';
+  }
+  function saveTheme(){try{localStorage.setItem('bk_theme',JSON.stringify(theme));}catch(e){}}
+  function syncThemeUI(){
+    thBg.value=theme.bg; thAccent.value=theme.accent;
+    thPresets.querySelectorAll('.sw').forEach(function(b){b.classList.toggle('active',b.dataset.key===theme.key);});
+  }
+  function setTheme(t){theme=t; paintTheme(); saveTheme(); syncThemeUI();}
+
+  thPresets.innerHTML=THEMES.map(function(t){
+    return '<button type="button" class="sw" data-key="'+t.key+'"><i style="background:linear-gradient(135deg,'+t.bg+' 0 55%,'+t.accent+' 55% 100%)"></i>'+t.name+'</button>';
+  }).join('');
+
+  try{
+    var savedTheme=JSON.parse(localStorage.getItem('bk_theme')||'null');
+    if(savedTheme && savedTheme.bg && savedTheme.accent && savedTheme.key) theme=savedTheme;
+  }catch(e){}
+  paintTheme(); syncThemeUI();
+
+  thPresets.addEventListener('click',function(e){
+    var b=e.target.closest('.sw'); if(!b) return;
+    var t=THEMES.filter(function(x){return x.key===b.dataset.key;})[0];
+    if(t) setTheme({key:t.key,bg:t.bg,accent:t.accent});
+  });
+  function onPick(){setTheme({key:'custom',bg:thBg.value,accent:thAccent.value});}
+  thBg.addEventListener('input',onPick);
+  thAccent.addEventListener('input',onPick);
+  document.getElementById('thReset').addEventListener('click',function(){
+    setTheme({key:'light',bg:THEMES[0].bg,accent:THEMES[0].accent});
+  });
+
+  function closeTheme(){
+    thModal.hidden=true;
+    document.body.style.overflow='';
+    if(thBtn) thBtn.focus();
+  }
+  document.getElementById('customizeLink').addEventListener('click',function(e){
+    e.preventDefault();
+    thBtn=e.currentTarget;
+    thModal.hidden=false;
+    document.body.style.overflow='hidden';
+    document.getElementById('thClose').focus();
+  });
+  document.getElementById('thDone').addEventListener('click',closeTheme);
+  document.getElementById('thClose').addEventListener('click',closeTheme);
+  thModal.addEventListener('click',function(e){if(e.target===thModal)closeTheme();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!thModal.hidden)closeTheme();});
+
+  /* ---------- Start Report (technical module) ---------- */
+  var SP_COLS=[
+    ['Edit','edit'],['View Details','details'],['Agenda','agenda'],
+    ['Internal Notification Number','id'],['Technical Transfer Date','tech',true],['Survey Type','type'],
+    ['Client Name','client'],['Assignment Date','assign'],['Workshop City','city'],
+    ['Insurance Company','ins'],['Expert Name','expert'],['Survey Result','result'],
+    ['Postpone','postpone'],['Return','return'],['Report','report'],['Vip','vip']
+  ];
+  var spDir=-1, spSurveyGone=false,
+      spHead=document.getElementById('spHead'), spBody=document.getElementById('spBody'),
+      spQ=document.getElementById('spQ'), spRows=document.getElementById('spRows'),
+      spSurveyOn=document.getElementById('spSurveyOn');
+  function spCell(c,r){
+    switch(c[1]){
+      case 'edit': return '<button class="tb" type="button">edit</button>';
+      case 'details': return '<button class="tb" type="button">view details</button>';
+      case 'agenda': return '<button class="tb" type="button">view agenda</button>';
+      case 'postpone': return '<button class="tb" type="button">postpone</button>';
+      case 'return': return '<button class="tb" type="button">return</button>';
+      case 'report': return '<button class="tb" type="button">start report</button>';
+      default: return '<span dir="auto">'+esc(r[c[1]])+'</span>';
+    }
+  }
+  function spRender(){
+    var term=spQ.value.trim().toLowerCase(), useF=!spSurveyGone && spSurveyOn.checked;
+    var list=spData.filter(function(r){
+      if(useF && r.type!==EF_T) return false;
+      return !term || Object.keys(r).some(function(k){return String(r[k]).toLowerCase().indexOf(term)>-1;});
+    }).sort(function(a,b){var x=a.techTs||'',y=b.techTs||'';return (x<y?-1:x>y?1:0)*spDir;})
+      .slice(0,parseInt(spRows.value,10));
+    spHead.innerHTML='<tr>'+SP_COLS.map(function(c){
+      return '<th'+(c[2]?' class="sortable" data-sort="1" title="Sort"':'')+'>'+c[0]+
+        (c[2]?' <svg class="i" style="transform:'+(spDir>0?'rotate(180deg)':'none')+'"><use href="#down"/></svg>':'')+'</th>';
+    }).join('')+'</tr>';
+    spBody.innerHTML=list.length
+      ? list.map(function(r){return '<tr>'+SP_COLS.map(function(c){return '<td>'+spCell(c,r)+'</td>';}).join('')+'</tr>';}).join('')
+      : '<tr><td class="empty-row" colspan="'+SP_COLS.length+'">No data found</td></tr>';
+    document.getElementById('spPager').textContent=list.length?('1 - '+list.length):'';
+  }
+  document.getElementById('spTable').addEventListener('click',function(e){
+    if(!e.target.closest('[data-sort]')) return;
+    spDir*=-1; spRender();
+  });
+  document.getElementById('spGo').addEventListener('click',spRender);
+  spQ.addEventListener('keydown',function(e){if(e.key==='Enter')spRender();});
+  spRows.addEventListener('change',spRender);
+  spSurveyOn.addEventListener('change',spRender);
+  document.getElementById('spSurveyX').addEventListener('click',function(){
+    spSurveyGone=true; document.getElementById('spChipSurvey').style.display='none'; spRender();
+  });
+  document.getElementById('spStateX').addEventListener('click',function(){document.getElementById('spChipState').style.display='none';});
+  document.getElementById('spStarX').addEventListener('click',function(){document.getElementById('spChipStar').style.display='none';});
+
+  spBody.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb'); if(!b) return;
+    var label=b.textContent.trim();
+    if(label!=='return' && label!=='start report') return;
+    var row=spData.filter(function(r){return r.id===rowIdOf(b.closest('tr'));})[0];
+    if(!row) return;
+    if(label==='start report'){ openReport(row); return; }
+    dropFrom(spData,row);
+    if(label==='return'){
+      // back to the inspector in expert_follow
+      delete row.tech; delete row.techTs; delete row.result; delete row.completion;
+      row.status='تم تكليف المعاين';
+      if(efData.indexOf(row)<0) efData.push(row);
+      refreshAll(); showToast('Survey returned to expert_follow');
+    }
+  });
+
+  // report_fill dialog: save the Google Drive link, then move to Hard Copy Send
+  var rpModal=document.getElementById('reportModal'), rpLink=document.getElementById('rpLink'),
+      rpErr=document.getElementById('rpErr'), rpRow=null;
+  function cleanLink(v){
+    v=String(v||'').trim(); if(!v) return '';
+    if(!/^[a-z][a-z0-9+.-]*:/i.test(v)) v='https://'+v;
+    try{var u=new URL(v); return (u.protocol==='https:'||u.protocol==='http:')?u.href:'';}catch(e){return '';}
+  }
+  function openLink(u){window.open(u,'_blank','noopener,noreferrer');}
+  function openReport(row){
+    rpRow=row; rpLink.value=row.reportLink||''; rpErr.hidden=true;
+    rpModal.hidden=false; rpLink.focus();
+  }
+  function closeReport(){rpModal.hidden=true; rpRow=null;}
+  document.getElementById('rpView').addEventListener('click',function(){
+    var u=cleanLink(rpLink.value); rpErr.hidden=!!u; if(u) openLink(u);
+  });
+  document.getElementById('rpSave').addEventListener('click',function(){
+    var u=cleanLink(rpLink.value);
+    if(!u){rpErr.hidden=false; rpLink.focus(); return;}
+    var row=rpRow; if(!row) return;
+    row.reportLink=u; row.status='بدأ التقرير';
+    dropFrom(spData,row);
+    if(hcData.indexOf(row)<0) hcData.push(row);
+    hcTo.value=nowLocal();
+    closeReport(); refreshAll();
+    showToast('Report link saved - moved to Hard Copy Send');
+  });
+  rpLink.addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('rpSave').click();});
+  document.getElementById('rpCancel').addEventListener('click',closeReport);
+  document.getElementById('rpClose').addEventListener('click',closeReport);
+  rpModal.addEventListener('click',function(e){if(e.target===rpModal)closeReport();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rpModal.hidden)closeReport();});
+
+  hcBody.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || b.textContent.trim()!=='view materials') return;
+    var row=hcData.filter(function(r){return r.id===rowIdOf(b.closest('tr'));})[0];
+    if(row && row.reportLink) openLink(row.reportLink);
+  });
+  spRender();
+
+  /* ---------- Pending + Deleted Surveys + delete confirm + due-date return ---------- */
+  var pdCols=[
+    ['View Details','details'],['Agenda','agenda'],['Internal Notification Number','id'],
+    ['Assignment Date','assign'],['Survey Type','type'],['Client Name','client'],
+    ['Client Number','n1'],['Insurance Company','ins'],['Workshop City','city'],
+    ['Postpone Result','pdResult'],['Postpone Date','pdDate'],['Postpone Details','pdReason'],['','pdReturn']
+  ];
+  var dlCols=[
+    ['View Details','details'],['Agenda','agenda'],['Internal Notification Number','id'],
+    ['Assignment Date','assign'],['Survey Type','type'],['Client Name','client'],
+    ['Client Number','n1'],['Insurance Company','ins'],['Workshop City','city'],['Deleted Date','dlDate']
+  ];
+  var pdHead=document.getElementById('pdHead'), pdBody=document.getElementById('pdBody'),
+      dlHead=document.getElementById('dlHead'), dlBody=document.getElementById('dlBody');
+  function headHtml(cols){return '<tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>';}).join('')+'</tr>';}
+  pdHead.innerHTML=headHtml(pdCols); dlHead.innerHTML=headHtml(dlCols);
+
+  function sharedCell(c,r){
+    switch(c[1]){
+      case 'details': return '<button class="tb" type="button">view details</button>';
+      case 'agenda': return '<button class="tb" type="button">view agenda</button>';
+      case 'pdResult': return '<span dir="auto">'+esc(r.pending&&r.pending.result)+'</span>';
+      case 'pdDate': return '<span dir="auto">'+esc(r.pending&&r.pending.date||'-')+'</span>';
+      case 'pdReason': return '<span dir="auto">'+esc(r.pending&&r.pending.reason)+'</span>';
+      case 'pdReturn': return '<button class="tb" type="button">return to follow-up</button>';
+      case 'dlDate': return '<span dir="auto">'+esc(r.deletedAt||'')+'</span>';
+      default: return '<span dir="auto">'+esc(r[c[1]])+'</span>';
+    }
+  }
+  function listRender(body,pager,cols,arr,sortKey){
+    var list=arr.slice().sort(function(a,b){var x=sortKey(a),y=sortKey(b);return x<y?-1:x>y?1:0;});
+    body.innerHTML=list.length
+      ? list.map(function(r){return '<tr data-id="'+r.id+'">'+cols.map(function(c){return '<td>'+sharedCell(c,r)+'</td>';}).join('')+'</tr>';}).join('')
+      : '<tr><td class="empty-row" colspan="'+cols.length+'">No data found</td></tr>';
+    pager.textContent=list.length?('1 - '+list.length):'';
+  }
+  function pdRender(){listRender(pdBody,document.getElementById('pdPager'),pdCols,pdData,function(r){return (r.pending&&r.pending.date)||'9999';});}
+  function dlRender(){listRender(dlBody,document.getElementById('dlPager'),dlCols,dlData,function(r){return r.deletedTs||'';});}
+
+  function returnToFollow(r){
+    dropFrom(pdData,r);
+    r.status='جاري التنسيق مع العميل'; r.returned=true; r.transfer=r.transfer||R;
+    if(!r.ts) r.ts=tsStr(new Date());
+    if(cfData.indexOf(r)<0) cfData.push(r);
+  }
+  function checkDue(){
+    var today=tsStr(new Date()).slice(0,10), due=pdData.filter(function(r){
+      return r.pending && r.pending.date && r.pending.date<=today;
+    });
+    if(!due.length) return;
+    due.forEach(returnToFollow);
+    refreshAll();
+    if(typeof showToast==='function') showToast(due.length+(due.length===1?' survey':' surveys')+' returned from Pending');
+  }
+  pdBody.addEventListener('click',function(e){
+    var b=e.target.closest('button.tb');
+    if(!b || b.textContent.trim()!=='return to follow-up') return;
+    var row=pdData.filter(function(r){return r.id===rowIdOf(b.closest('tr'));})[0];
+    if(row){returnToFollow(row); refreshAll(); showToast('Survey returned to client/workshop follow');}
+  });
+  document.getElementById('pdBack').addEventListener('click',function(){location.hash='followup-client';});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.go;});});
+
+  // delete (from the edit dialog of client/workshop follow)
+  var cmModal=document.getElementById('confirmModal');
+  function closeConfirm(){cmModal.hidden=true;}
+  document.getElementById('dlgDelete').addEventListener('click',function(){
+    if(!editing) return;
+    cmModal.hidden=false; document.getElementById('cmCancel').focus();
+  });
+  document.getElementById('cmOk').addEventListener('click',function(){
+    var r=editing; if(!r) return;
+    var now=new Date();
+    [data,cfData,eaData,efData,pdData].forEach(function(a){dropFrom(a,r);});
+    delete r.returned; r.status='محذوفة'; r.deletedAt=dateStr(now); r.deletedTs=tsStr(now);
+    if(dlData.indexOf(r)<0) dlData.push(r);
+    closeConfirm(); closeEdit(); refreshAll();
+    showToast('Survey moved to Deleted Surveys');
+  });
+  document.getElementById('cmCancel').addEventListener('click',closeConfirm);
+  document.getElementById('cmClose').addEventListener('click',closeConfirm);
+  cmModal.addEventListener('click',function(e){if(e.target===cmModal)closeConfirm();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cmModal.hidden)closeConfirm();});
+
+  window.addEventListener('hashchange',checkDue);
+  setInterval(checkDue,60000);
+  pdRender(); dlRender(); checkDue();
+})();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBm5obaN1K3FbERQF68lDhifR3ycOag33M",
+  authDomain: "future-13a08.firebaseapp.com",
+  projectId: "future-13a08",
+  storageBucket: "future-13a08.firebasestorage.app",
+  messagingSenderId: "331791821943",
+  appId: "1:331791821943:web:dec2a2456fc396322b6a72",
+  measurementId: "G-9XXN4KCE3Y"
+};
+const auth = getAuth(initializeApp(firebaseConfig));
+
+onAuthStateChanged(auth, function(user){
+  if(!user){ location.replace('index.html'); return; }
+  document.getElementById('userName').textContent = user.email || '';
+  var gate=document.getElementById('authGate'); if(gate) gate.remove();
+});
+
+document.getElementById('userBtn').addEventListener('click', async function(){
+  if(!confirm('Sign out?')) return;
+  try{ await signOut(auth); }catch(e){}
+  location.replace('index.html');
+});
+</script>
+</body>
+</html>
